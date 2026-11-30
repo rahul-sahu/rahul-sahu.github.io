@@ -1,21 +1,27 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Rahul Sahu</title>
-  </head>
-<body style="margin: 0px">
- <div id="adobe-dc-view"></div>
- <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
- <script type="text/javascript">
-    document.addEventListener("adobe_dc_view_sdk.ready", function()
-    {
-        var adobeDCView = new AdobeDC.View({clientId: "<YOUR_CLIENT_ID>", divId: "adobe-dc-view"});
-        adobeDCView.previewFile(
-       {
-          content:   {location: {url: "https://github.com/rahul-sahu/rahul-sahu.github.io/blob/master/RahulSahu_NYU.pdf"}},
-          metaData: {fileName: "Rahul Sahu Resume.pdf"}
-       });
-    });
- </script>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rahul Sahu</title>
+<meta name="description" content="Rahul Sahu's personal website and blog.">
+<meta property="og:title" content="Rahul Sahu">
+<meta property="og:description" content="Rahul Sahu's personal website and blog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site band" style="padding-block:20px"><div class="col"><a class="name" href="index.html">Rahul Sahu</a><nav><a href="blog/index.html">Blog</a><a href="about.html">About</a></nav></div></header>
+<main class="band"><div class="col">
+<h1>Rahul Sahu</h1>
+<p class="by">Writing on developer marketing, AI tools and how people find software.</p>
+<h2 style="margin-top:48px">Latest writing</h2>
+<ul class="posts" style="margin-top:8px">
+<li><a href="blog/posts/developers-on-tiktok.html"><h2>Developers now find you on TikTok/Reels. Your product has 60 seconds to keep them.</h2><p>Many new developers don't write code. They find tools in a feed and decide within a minute of using them.</p><span class="date">November 2026</span></a></li>
+</ul>
+<p style="margin-top:20px;font:500 15px Inter,system-ui,sans-serif"><a href="blog/index.html">All posts</a></p>
+</div></main>
+<footer class="foot band" style="padding-block:28px"><div class="col">© 2026 Rahul Sahu</div></footer>
 </body>
 </html>
