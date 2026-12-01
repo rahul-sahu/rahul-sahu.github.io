@@ -1,0 +1,9 @@
+{
+  "name": "site-tools",
+  "private": true,
+  "description": "Fonts for the share-image generator. Playwright must already be installed.",
+  "dependencies": {
+    "@fontsource/inter": "5.1.0",
+    "@fontsource/source-serif-4": "5.1.0"
+  }
+}
