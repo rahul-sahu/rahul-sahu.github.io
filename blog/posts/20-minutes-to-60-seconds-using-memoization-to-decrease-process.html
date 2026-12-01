@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 minutes to 60 seconds: Using Memoization to decrease process execution time.</title>
+<meta name="description" content="How we used a very simple memoization technique to reduce our execution from 20 minutes to 60 seconds">
+<link rel="canonical" href="https://rahul-sahu.github.io/blog/posts/20-minutes-to-60-seconds-using-memoization-to-decrease-process.html">
+<meta property="og:site_name" content="Rahul Sahu">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rahul-sahu.github.io/blog/posts/20-minutes-to-60-seconds-using-memoization-to-decrease-process.html">
+<meta property="og:title" content="20 minutes to 60 seconds: Using Memoization to decrease process execution time.">
+<meta property="og:description" content="How we used a very simple memoization technique to reduce our execution from 20 minutes to 60 seconds">
+<meta property="og:image" content="https://images.unsplash.com/photo-1693994443567-d514207ef5db?w=1200&amp;h=630&amp;q=80&amp;auto=format&amp;fit=crop">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover photo by Galih Setyo Putro on Unsplash">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="20 minutes to 60 seconds: Using Memoization to decrease process execution time.">
+<meta name="twitter:description" content="How we used a very simple memoization technique to reduce our execution from 20 minutes to 60 seconds">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1693994443567-d514207ef5db?w=1200&amp;h=630&amp;q=80&amp;auto=format&amp;fit=crop">
+<meta name="author" content="Rahul Sahu">
+<meta property="article:author" content="Rahul Sahu">
+<meta property="article:published_time" content="2021-07-12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site band" style="padding-block:20px"><div class="col"><a class="name" href="../../index.html">Rahul Sahu</a><nav><a href="../../blog/index.html" aria-current="page">Blog</a><a href="../../about.html">About</a></nav></div></header>
+<main class="band">
+  <article class="col prose">
+    <h1>20 minutes to 60 seconds: Using Memoization to decrease process execution time.</h1>
+    <p class="by">By Rahul Sahu · July 12, 2021</p>
+    <figure class="post-cover"><img src="https://images.unsplash.com/photo-1693994443567-d514207ef5db?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="" width="1600" height="900"><figcaption>Photo by <a href="https://unsplash.com/@galihsputro?utm_source=rahul-sahu.github.io&amp;utm_medium=referral">Galih Setyo Putro</a> on <a href="https://unsplash.com/?utm_source=rahul-sahu.github.io&amp;utm_medium=referral">Unsplash</a></figcaption></figure>
+<p>The Realization for using simple techniques to solve complex problems</p>
+<figure><img src="https://cdn-images-1.medium.com/max/800/1*Zikr1fC9xmlUf4NjzT0Dug.jpeg" alt="" width="3308" height="4135" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@jdiegoph?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" rel="noopener">Diego PH</a> on <a href="https://unsplash.com/s/visual/b4c41621-7743-42ea-97d2-3bd64a64ac32?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" rel="noopener">Unsplash</a></figcaption></figure>
+<p>In the e-commerce domain, it’s pretty common to use <a href="https://www.shipbob.com/blog/shipping-api/#:~:text=Shipping%20APIs%20enable%20you%20to,is%20transferred%20to%20your%20software." rel="noopener">Shipping API</a> for calculating the shipping method and the shipping cost. Depending upon the request, the average response time for this is usually in the range of 400ms to 3000ms (0.4 seconds to 3 seconds). For storefronts, it’s considerably good since it’s an asynchronous request and doesn’t affect the page speed on store checkouts.</p>
+<h2><strong>The Problem Case</strong></h2>
+<p>For one of our use cases, we needed to process the orders in batches of 400 orders. You see, 3 seconds seem like a small number, but when multiplied for 400 orders, it becomes a headache for the sanity of the application.</p>
+<p><strong>20 minutes!</strong> that’s how much time it takes to process just the shipping calculation for a batch of 400 orders.</p>
+<p>And considering the factor of scalability, this number is only going to grow as the size of the batch increases.</p>
+<figure><img src="https://cdn-images-1.medium.com/max/800/1*hk2yoiq1D2EsLs73yOW8ZA.png" alt="Calculation for 400 orders multiplies by 3000ms" width="1159" height="178" loading="lazy"></figure>
+<p><em>Also, did you know you can do time conversion calculations in the chrome browser tab, pretty neat right?</em></p>
+<h2>Initial thought and the process</h2>
+<p>To reduce the execution time, Our initial thought was to remove the API call for shipping calculation and build the logic on the system itself. This seemed like a good solution as it exponentially decreased the execution time.</p>
+<p>However, it was not a fit solution since our Shipping API is the point of configuration for shipping methods, and hard coding the values in the local memory would have lead to problems in the future.</p>
+<p>This leads us to think deeper and find alternates, one was to optimize the Shipping API itself, to reduce the response time, again this would have not solved the problem, just decreased its severity.</p>
+<p>We also considered the periodic table <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-sql-server/ec2-db-mirroring.html" rel="noopener">mirroring technique</a> used by Amazon for their shipping API, but it was very complex to implement and presented a different set of challenges.</p>
+<h2>The Solution</h2>
+<p>The solution came in a much simpler form from our <a href="https://www.linkedin.com/in/agarodia/" rel="noopener">Chief Architect</a>, the suggestion was to use <a href="https://eddmann.com/posts/implementing-and-using-memoization-in-php/" rel="noopener">memoization</a> to cache the results. Although we had 400 orders to process, the response for the API was limited to around 20 results. So no matter the type of request, we would be getting one of these 20 responses.</p>
+<p>Voila! We developed the logic to cache the response for the request and use the cached response for processing the orders. And the cache will be refreshed for a new batch of orders, solving the issue of dead data.</p>
+<p>As a result of the above, the execution time for the batch was reduced to 60 seconds! <strong>Yes, from 20 minutes to 60 seconds</strong>. The cherry on the top, this also supported scalability to a larger batch of orders.</p>
+<h2>Key Takeaway</h2>
+<p>As engineers we usually tend to ponder on shinier and complex logic, we want to solve things the hard way because it’s fancier and it challenges our technical competencies.</p>
+<p>This process was eye-opening for me, to realize how simpler solutions can be far more effective and actually solve the problem in a much easier way.</p>
+<p>Thanks to my genius mentors in the early stage of my career, I learned that before solving a problem always think about cost, impact, and scalability. An addition to this now would be “<strong>Always Keep it Simple and Silly</strong>”</p>
+<p><a href="https://valethi.com/" rel="noopener"><em>Valethi</em></a><em> helps businesses become more efficient by automating manual tasks and processes.</em><strong><em> </em></strong><em>The development was lead by </em><a href="https://www.linkedin.com/in/krishnaveny-gidde-6087b411b/" rel="noopener"><em>Krishnaveny Gidde</em></a><em> and </em><a href="https://www.linkedin.com/in/rahul-sahu/" rel="noopener"><em>Rahul Sahu</em></a><em> under the guidance of </em><a href="https://www.linkedin.com/in/agarodia/" rel="noopener"><em>Ashish Garodia</em></a><em>. </em><a href="https://valethi.com/contact-us/" rel="noopener"><em>Get in touch with us</em></a><em> to discover how we can help you remove process chaos using automation and enterprise web solutions.</em></p>
+    <footer class="post-foot">
+      <ul class="tags"><li>Software Development</li><li>Code Optimization</li><li>PHP</li><li>Software Architecture</li></ul>
+      <p>Originally published on <a href="https://medium.com/@rahul_sahu/20-minutes-to-60-seconds-using-memoization-to-decrease-process-execution-time-f8a8af7ed1ac" rel="noopener">Medium</a> on July 12, 2021.</p>
+      <p><a href="../index.html">All posts</a></p>
+    </footer>
+  </article>
+</main>
+<footer class="foot band" style="padding-block:28px"><div class="col">© 2026 Rahul Sahu</div></footer>
+</body>
+</html>
