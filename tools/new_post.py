@@ -15,7 +15,10 @@ import argparse, datetime, html, os, re
 
 BASE = 'https://rahul-sahu.github.io/'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+FONTS = ('<link rel="icon" href="/favicon.ico" sizes="any">\n'
+         '<link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">\n'
+         '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">\n'
+         '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">')
 SCRIPT = """<script>
 {
