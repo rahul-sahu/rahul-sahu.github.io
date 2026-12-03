@@ -52,7 +52,7 @@ body{margin:0;background:#F7F3EA} a{color:#2B2B2B} a:hover{color:#2F6FDB}
 .steam{animation:steam 2.6s ease-in-out infinite;opacity:0} @keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-10px)}}
 .spark{opacity:0;transition:opacity .2s} .scene:has(.h-dance:hover) .spark{opacity:1}
 @keyframes shine{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.1) rotate(-5deg)}}
-.hint{position:absolute;left:50%;top:-3%;transform:translate(-50%,-100%);display:flex;align-items:flex-end;gap:4px;color:#2F6FDB;font:700 clamp(16px,2.6cqw,24px)/1 Caveat,cursive;white-space:nowrap;pointer-events:none;opacity:0;animation:hintIn .6s ease 5s forwards,bob 2.2s ease-in-out 5.6s infinite;text-shadow:0 0 4px #F7F3EA,0 0 8px #F7F3EA}
+.hint{position:absolute;left:50%;top:-3%;transform:translate(-50%,-100%);display:flex;align-items:flex-end;gap:4px;color:#2F6FDB;font:700 clamp(16px,2.6cqw,24px)/1 Caveat,cursive;white-space:nowrap;pointer-events:none;opacity:0;animation:hintIn .6s ease 3s forwards,bob 2.2s ease-in-out 3.6s infinite;text-shadow:0 0 4px #F7F3EA,0 0 8px #F7F3EA}
 .hint svg{width:1.6em;height:1.4em;fill:none;stroke:#2F6FDB;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .scene:has(.hit:hover) .hint{opacity:0!important;transition:opacity .2s}
 @keyframes hintIn{from{opacity:0}to{opacity:1}} @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
