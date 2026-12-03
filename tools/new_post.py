@@ -9,7 +9,7 @@ The body file is the HTML that goes inside <article class="col">, after the
 title and byline: sections, the contents list, the appendix <details>, etc.
 It can use every class in style.css (toc, lede, nums, ref, apx, details...).
 Run `node tools/og.js <slug> "<title>"` to make the share image.
-Run with --lists-only to just rebuild the lists on blog/index.html and index.html.
+Run with --lists-only to just rebuild the post list on blog/index.html.
 """
 import argparse, datetime, html, os, re
 
@@ -103,7 +103,7 @@ def rebuild_lists():
         return (f'<li><a href="{pre}posts/{p["slug"]}.html"><h2>{esc(p["title"])}</h2>'
                 f'<p>{esc(p["desc"])}</p><span class="date">{nice(p["date"])}</span></a></li>')
 
-    for f, pre, items in [('blog/index.html', '', posts), ('index.html', 'blog/', posts[:3])]:
+    for f, pre, items in [('blog/index.html', '', posts)]:
         path = os.path.join(ROOT, f)
         s = open(path, encoding='utf-8').read()
         new = '\n'.join(li(p, pre) for p in items)
