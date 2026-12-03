@@ -34,13 +34,13 @@ body{margin:0;background:#F7F3EA} a{color:#2B2B2B} a:hover{color:#2F6FDB}
 .g{transform-box:fill-box;transform-origin:50% 100%}
 .g-proj,.g-work,.g-write,.g-code,.g-chess,.g-dance{transition:translate .2s ease,filter .2s ease}
 .scene:has(.h-proj:is(:hover,:focus-visible)) .g-proj,.scene:has(.h-work:is(:hover,:focus-visible)) .g-work,.scene:has(.h-write:is(:hover,:focus-visible)) .g-write,.scene:has(.h-code:is(:hover,:focus-visible)) .g-code,.scene:has(.h-chess:hover) .g-chess,.scene:has(.h-dance:hover) .g-dance{translate:0 -8px;filter:url(#wo)}
-.h-lived:is(:hover,:focus-visible) .stp{filter:drop-shadow(0 0 0 #FFFFFF) drop-shadow(0 .6cqw .5cqw rgba(43,43,43,.25))} .alt{opacity:0}
+.h-lived .lift:is(:hover,:focus-visible) .stp{filter:drop-shadow(0 0 0 #FFFFFF) drop-shadow(0 .6cqw .5cqw rgba(43,43,43,.25))} .alt{opacity:0}
 .scene:has(.h-proj:is(:hover,:focus-visible)) .g-proj{animation:tilt .7s ease-in-out infinite}
 .badge{transform-box:fill-box;transform-origin:50% 0} .scene:has(.h-work:is(:hover,:focus-visible)) .badge{animation:bsw .9s ease-in-out infinite}
 @keyframes bsw{0%,100%{rotate:-5deg}50%{rotate:5deg}}
 .scene:has(.h-write:is(:hover,:focus-visible)) .g-write{animation:tilt .5s ease-in-out infinite}
 .scene:has(.h-chess:hover) .knight{animation:knight 1.3s ease-in-out infinite} .scene:has(.h-dance:hover) .g-dance{animation:shine .7s ease-in-out infinite}
-.lift{display:block;transition:transform .2s} .h-lived:is(:hover,:focus-visible) .lift{transform:translateY(-1.2cqw)}
+.lift{display:block;transition:transform .2s} .h-lived .lift:is(:hover,:focus-visible){transform:translateY(-1.2cqw)} .h-lived .lift{cursor:pointer;outline-offset:3px}
 .stp{display:block;position:relative;background:#FFFFFF;border:.55cqw dotted #F7F3EA;padding:.6cqw;filter:drop-shadow(0 .25cqw 0 rgba(43,43,43,.25))}
 .stp img{display:block;width:100%;height:auto;border:1px solid rgba(43,43,43,.15);box-sizing:border-box}
 .stc{display:block;margin-top:.45cqw;text-align:center;font:800 clamp(6px,.85cqw,10px)/1 Inter,sans-serif;letter-spacing:.05em;color:#2B2B2B}
@@ -100,10 +100,10 @@ dialog li a{flex:none;font:700 14px Inter,sans-serif;color:#2F6FDB}
 <circle class="thin" cx="238" cy="96" r="5" fill="#FF5A36"></circle>
 <g style="transform: rotate(4deg); transform-box: fill-box; transform-origin: center">
 <rect class="thin" x="318" y="92" width="58" height="66" fill="#BFE3FF"></rect>
-<line class="thin" x1="328" y1="112" x2="366" y2="112"></line><line class="thin" x1="328" y1="124" x2="360" y2="124"></line><line class="thin" x1="328" y1="136" x2="364" y2="136"></line>
+<text x="347" y="122" fill="#2B2B2B" style="font: 700 16px Caveat, cursive; text-anchor: middle">Keyprint</text><line class="thin" x1="330" y1="134" x2="364" y2="134"></line><line class="thin" x1="330" y1="144" x2="358" y2="144"></line>
 </g>
 <circle class="thin" cx="347" cy="96" r="5" fill="#2F6FDB"></circle>
-<rect class="thin" x="386" y="98" width="42" height="56" fill="#FFD1DC" style="transform: rotate(-5deg); transform-box: fill-box; transform-origin: center"></rect>
+<g style="transform: rotate(-5deg); transform-box: fill-box; transform-origin: center"><rect class="thin" x="386" y="98" width="42" height="56" fill="#FFD1DC"></rect><text x="407" y="122" fill="#2B2B2B" style="font: 700 13px Caveat, cursive; text-anchor: middle">next</text><text x="407" y="136" fill="#2B2B2B" style="font: 700 13px Caveat, cursive; text-anchor: middle">hit song</text></g>
 <circle class="thin" cx="407" cy="102" r="4" fill="#FFC93C"></circle>
 <rect class="thin" x="316" y="168" width="104" height="38" fill="#FFFFFF" style="transform: rotate(2deg); transform-box: fill-box; transform-origin: center"></rect>
 <text x="368" y="193" fill="#2B2B2B" style="font: 700 17px Caveat, cursive; text-anchor: middle">more soon…</text>
@@ -237,13 +237,13 @@ dialog li a{flex:none;font:700 14px Inter,sans-serif;color:#2F6FDB}
 <span class="lab" style="left: 18%">Stuff I've built<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M4 6 C 20 4, 30 10, 33 24"></path><path d="M27 19 L33 25 L37 18"></path></svg></span>
 </button>
 
-<button type="button" class="hit h-lived" data-open="lived" aria-label="Where I've lived" style="left: 52%; top: 4%; width: 37%; display: flex; gap: 2%; align-items: flex-start">
+<div class="hit h-lived" style="left: 52%; top: 4%; width: 37%; display: flex; gap: 2%; align-items: flex-start; cursor: default">
 <span class="lab" style="left: 72%"><svg viewBox="0 0 40 30" aria-hidden="true" style="transform: scaleX(-1)"><path d="M4 6 C 20 4, 30 10, 33 24"></path><path d="M27 19 L33 25 L37 18"></path></svg>Where I've lived</span>
-<span class="lift" style="width: 23.5%; transition-delay: 0s"><span class="stp" style="transform: rotate(-6deg)"><span class="tape"></span><img src="assets/stamps/seattle.svg" alt="" style="background: #E8DCCB"><span class="stc">SEATTLE</span></span></span>
-<span class="lift" style="width: 23.5%; margin-top: 1.6cqw; transition-delay: .05s"><span class="stp" style="transform: rotate(4deg)"><span class="tape"></span><img src="assets/stamps/new-york.svg" alt="" style="background: #DDF3EC"><span class="stc">NEW YORK</span></span></span>
-<span class="lift" style="width: 23.5%; margin-top: .4cqw; transition-delay: .1s"><span class="stp" style="transform: rotate(-3deg)"><span class="tape"></span><img src="assets/stamps/pune.svg" alt="" style="background: #FFE3D6"><span class="stc">PUNE</span></span></span>
-<span class="lift" style="width: 23.5%; margin-top: 2cqw; transition-delay: .15s"><span class="stp" style="transform: rotate(5deg)"><span class="tape"></span><img src="assets/stamps/nagpur.svg" alt="" style="background: #FFF0C2"><span class="stc">NAGPUR</span></span></span>
-</button>
+<a class="lift" href="https://en.wikipedia.org/wiki/Seattle" aria-label="Seattle on Wikipedia" style="width: 23.5%; transition-delay: 0s" target="_blank" rel="noopener"><span class="stp" style="transform: rotate(-6deg)"><span class="tape"></span><img src="assets/stamps/seattle.svg" alt="" style="background: #E8DCCB"><span class="stc">SEATTLE</span></a></span>
+<a class="lift" href="https://en.wikipedia.org/wiki/New_York_City" aria-label="New York City on Wikipedia" style="width: 23.5%; margin-top: 1.6cqw; transition-delay: .05s" target="_blank" rel="noopener"><span class="stp" style="transform: rotate(4deg)"><span class="tape"></span><img src="assets/stamps/new-york.svg" alt="" style="background: #DDF3EC"><span class="stc">NEW YORK</span></a></span>
+<a class="lift" href="https://en.wikipedia.org/wiki/Pune" aria-label="Pune on Wikipedia" style="width: 23.5%; margin-top: .4cqw; transition-delay: .1s" target="_blank" rel="noopener"><span class="stp" style="transform: rotate(-3deg)"><span class="tape"></span><img src="assets/stamps/pune.svg" alt="" style="background: #FFE3D6"><span class="stc">PUNE</span></a></span>
+<a class="lift" href="https://en.wikipedia.org/wiki/Nagpur" aria-label="Nagpur on Wikipedia" style="width: 23.5%; margin-top: 2cqw; transition-delay: .15s" target="_blank" rel="noopener"><span class="stp" style="transform: rotate(5deg)"><span class="tape"></span><img src="assets/stamps/nagpur.svg" alt="" style="background: #FFF0C2"><span class="stc">NAGPUR</span></a></span>
+</div>
 
 <button type="button" class="hit h-work" data-open="worked" aria-label="Where I've worked" style="left: 9.4%; top: 43.8%; width: 25.2%; height: 19.6%">
 <span class="lab below" style="left: 40%; margin-top: 4.6cqw"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M34 26 C 18 26, 8 20, 6 6"></path><path d="M2 11 L6 5 L11 9"></path></svg>Where I've worked</span>
@@ -253,7 +253,7 @@ dialog li a{flex:none;font:700 14px Inter,sans-serif;color:#2F6FDB}
 <span class="lab below" style="left: auto; right: 45%; margin-top: 3.9cqw">Things I write<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M6 26 C 22 26, 32 20, 34 6"></path><path d="M29 10 L34 5 L38 11"></path></svg></span>
 </button>
 
-<a href="https://github.com/rahul-sahu" class="hit h-code" aria-label="Stuff I code, on GitHub" style="left: 44%; top: 43%; width: 21.5%; height: 24%">
+<a href="https://github.com/rahul-sahu" class="hit h-code" aria-label="Stuff I code, on GitHub" style="left: 44%; top: 43%; width: 21.5%; height: 24%" target="_blank" rel="noopener">
 <span class="lab">I like to build (GitHub)<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M4 6 C 20 4, 30 10, 33 24"></path><path d="M27 19 L33 25 L37 18"></path></svg></span>
 </a>
 
@@ -266,7 +266,7 @@ dialog li a{flex:none;font:700 14px Inter,sans-serif;color:#2F6FDB}
 </span>
 </div>
 
-<p class="bio" style="margin: 0 auto; max-width: 560px; text-align: center; font-size: 18px; line-height: 1.8; color: #4A4A4A">I'm Rahul, a product growth manager and a former software engineer. I like to <a href="https://github.com/rahul-sahu">build</a> and <a href="blog/">write about tech</a>.</p>
+<p class="bio" style="margin: 0 auto; max-width: 560px; text-align: center; font-size: 18px; line-height: 1.8; color: #4A4A4A">I'm Rahul, a product growth manager and a former software engineer. I like to <a href="https://github.com/rahul-sahu" target="_blank" rel="noopener">build</a> and <a href="blog/" target="_blank" rel="noopener">write about tech</a>.</p>
 
 
 
@@ -274,17 +274,9 @@ dialog li a{flex:none;font:700 14px Inter,sans-serif;color:#2F6FDB}
 <dialog id="panel-projects" aria-labelledby="t-projects">
 <div class="dh"><h2 id="t-projects">Stuff I&#x27;ve built</h2><button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"></path></svg></button></div>
 <ul>
-<li><div><strong>Calendancer.com</strong><span>[ONE LINE ABOUT CALENDANCER]</span></div><a href="https://calendancer.com">Visit →</a></li>
-<li><div><strong>More coming soon</strong><span>I keep building things.</span></div></li>
-</ul>
-</dialog>
-<dialog id="panel-lived" aria-labelledby="t-lived">
-<div class="dh"><h2 id="t-lived">Where I&#x27;ve lived</h2><button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"></path></svg></button></div>
-<ul>
-<li><div><strong>Seattle</strong><span>Home now. [DETAILS TO COME]</span></div></li>
-<li><div><strong>New York City</strong><span>[DETAILS TO COME]</span></div></li>
-<li><div><strong>Pune</strong><span>[DETAILS TO COME]</span></div></li>
-<li><div><strong>Nagpur</strong><span>The Orange City. [DETAILS TO COME]</span></div></li>
+<li><div><strong>Calendancer.com</strong><span>My personal passion project. It's Calendly for traveling dance instructors. My friends love it!</span></div><a href="https://calendancer.com" target="_blank" rel="noopener">Visit →</a></li>
+<li><div><strong>Keyprint</strong><span>A model that learns your typing pattern (like your handwriting), so if someone else types your password, or an agent types it for you, it won't let them in.</span></div><a href="https://github.com/rahul-sahu/keystroke-dynamics" target="_blank" rel="noopener">GitHub →</a></li>
+<li><div><strong>Spotify Next Hit Song</strong><span>I trained this model to find patterns in trending songs and predict the next hit. It's not very accurate (ha!), but I enjoyed building it.</span></div><a href="https://github.com/rahul-sahu/spotify-next-hit-song" target="_blank" rel="noopener">GitHub →</a></li>
 </ul>
 </dialog>
 <dialog id="panel-worked" aria-labelledby="t-worked">
@@ -299,7 +291,7 @@ dialog li a{flex:none;font:700 14px Inter,sans-serif;color:#2F6FDB}
 <dialog id="panel-writing" aria-labelledby="t-writing">
 <div class="dh"><h2 id="t-writing">Things I write</h2><button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"></path></svg></button></div>
 <ul>
-<li><div><strong>Blog</strong><span>About tech.</span></div><a href="blog/">Visit →</a></li>
+<li><div><strong>Blog</strong><span>About tech.</span></div><a href="blog/" target="_blank" rel="noopener">Visit →</a></li>
 </ul>
 </dialog>
 <script>
