@@ -113,6 +113,14 @@ def rebuild_lists():
         s = re.sub(r'(<ul class="posts"[^>]*>\n?)(.*?)(\n?</ul>)', lambda m: m.group(1) + new + m.group(3),
                    s, count=1, flags=re.S)
         open(path, 'w', encoding='utf-8').write(s)
+    lp = os.path.join(ROOT, 'llms.txt')
+    if os.path.exists(lp):
+        def md(p):
+            return f'- [{p["title"]}]({BASE}blog/posts/{p["slug"]}.html) ({nice(p["date"])}): {p["desc"]}'
+        body = '\n'.join(md(p) for p in posts)
+        lt = open(lp, encoding='utf-8').read()
+        lt = re.sub(r'(<!-- posts:start -->\n)(.*?)(\n<!-- posts:end -->)', lambda m: m.group(1) + body + m.group(3), lt, flags=re.S)
+        open(lp, 'w', encoding='utf-8').write(lt)
     print(f'lists rebuilt: {len(posts)} posts')
 
 
