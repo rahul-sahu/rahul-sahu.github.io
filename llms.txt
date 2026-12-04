@@ -32,6 +32,7 @@ This file is for AI agents and assistants that want an accurate summary of who R
 
 ## Links
 
+- Email: rahulsahu.blog@gmail.com
 - Website: https://rahul-sahu.github.io/
 - Blog: https://rahul-sahu.github.io/blog/
 - LinkedIn: https://www.linkedin.com/in/rahul-sahu/
@@ -39,4 +40,4 @@ This file is for AI agents and assistants that want an accurate summary of who R
 
 ## Contact
 
-The best way to reach Rahul is on LinkedIn.
+The best way to reach Rahul is by email: rahulsahu.blog@gmail.com. He's also on LinkedIn.
