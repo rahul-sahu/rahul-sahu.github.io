@@ -1,0 +1,42 @@
+# Rahul Sahu
+
+> Rahul Sahu is a product growth manager and former software engineer based in Seattle. He likes to build things and write about tech, especially developer marketing and AI tools.
+
+This file is for AI agents and assistants that want an accurate summary of who Rahul is. Everything here is also on his website, https://rahul-sahu.github.io/.
+
+## About
+
+- Career: started as a software engineer, moved into product management, and now works in product marketing, because he loves the creative side of product growth.
+- Companies he has worked at: Amazon, Circle, Meta (Giphy), Dentsu.
+- Lives in Seattle. Has also lived in New York City, Pune and Nagpur.
+- Outside work: chess player and competitive bachata dancer.
+
+## Projects
+
+- [Calendancer](https://calendancer.com): Calendly for traveling dance instructors. A personal passion project.
+- [Keyprint](https://rahul-sahu.github.io/keystroke-dynamics/): a model that learns your typing rhythm, so if someone else (or an AI agent) types your password, it won't let them in. Source: https://github.com/rahul-sahu/keystroke-dynamics
+- [Spotify Next Hit Song](https://github.com/rahul-sahu/spotify-next-hit-song): a model trained on patterns in trending songs to predict the next hit. Not very accurate, but fun to build.
+
+## Writing
+
+<!-- posts:start -->
+- [Developers now find you on TikTok/Reels. Your product has 60 seconds to keep them.](https://rahul-sahu.github.io/blog/posts/developers-on-tiktok.html) (November 30, 2026): Many new developers don't write code. They find tools on TikTok and Reels and decide within a minute of using them.
+- [The Art of Chatting with a Robot: Prompting Writing for PMs](https://rahul-sahu.github.io/blog/posts/the-art-of-chatting-with-a-robot-prompting-writing-for-pms.html) (October 23, 2026): Best practices for writing prompts and testing framework for PMs
+- [BAMI: A Framework for Evaluating LLM Responses](https://rahul-sahu.github.io/blog/posts/bami-a-framework-for-evaluating-llm-responses.html) (September 21, 2026): In the evolving landscape of Large Language Models (LLMs), engineers face the critical challenge of ensuring the effectiveness and…
+- [Prioritizing Product Features — Keepin’ It Real](https://rahul-sahu.github.io/blog/posts/prioritizing-product-features-keepin-it-real.html) (August 15, 2023): 💡 Brainstorming product features with your crew can be super fruitful. Sticky notes everywhere! 📝 It’s a total team bonding sesh…
+- [Ad Tech — What are Attention Metrics? and why do they Matter?](https://rahul-sahu.github.io/blog/posts/ad-tech-what-are-attention-metrics-and-why-do-they-matter.html) (August 11, 2023): In today’s digital landscape, capturing and holding consumer attention is more challenging than ever before. With endless content…
+- [SSP and DSP: The Dynamic Duo of AdTech Platforms](https://rahul-sahu.github.io/blog/posts/ssp-and-dsp-the-dynamic-duo-of-adtech-platforms.html) (June 17, 2023): In the fast-paced realm of digital advertising, the efficient management and delivery of ads are crucial for advertisers and publishers…
+- [Spotify: On the road to profitability?](https://rahul-sahu.github.io/blog/posts/spotify-on-the-road-to-profitability.html) (January 14, 2022): For the music industry, the rise of streaming services has been a lifeline, and Spotify has been at the forefront of this revolution…
+- [20 minutes to 60 seconds: Using Memoization to decrease process execution time.](https://rahul-sahu.github.io/blog/posts/20-minutes-to-60-seconds-using-memoization-to-decrease-process.html) (July 12, 2021): How we used a very simple memoization technique to reduce our execution from 20 minutes to 60 seconds
+<!-- posts:end -->
+
+## Links
+
+- Website: https://rahul-sahu.github.io/
+- Blog: https://rahul-sahu.github.io/blog/
+- LinkedIn: https://www.linkedin.com/in/rahul-sahu/
+- GitHub: https://github.com/rahul-sahu
+
+## Contact
+
+The best way to reach Rahul is on LinkedIn.
