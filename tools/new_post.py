@@ -139,3 +139,5 @@ if __name__ == '__main__':
             ap.error('missing: ' + ', '.join(missing))
         write_post(a)
     rebuild_lists()
+    import build_desk  # noqa: E402  (same folder)
+    build_desk.build()
