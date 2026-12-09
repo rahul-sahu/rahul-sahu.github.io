@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="/assets/desk.css">
 <style>
 .fw .wide{max-width:1080px;margin:0 auto}
-.fw .lede{font:16px/1.6 Inter,system-ui,sans-serif;color:var(--mute);margin:12px 0 32px;max-width:62ch}
+.fw .lede{font-size:17px;line-height:1.6;color:var(--mute);margin:12px 0 28px;max-width:62ch}
 .fw .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:20px}
 .fw .card{background:#FFFDF8;border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 0 var(--line)}
 .fw .tag{font:700 21px/1 Caveat,cursive;color:var(--mute)}
@@ -28,7 +28,7 @@
 .fw .go{margin-top:auto;font:600 15px Inter,system-ui,sans-serif;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;color:var(--blue)}
 .fw .go:hover,.fw .go:focus-visible{text-decoration:underline}
 .fw .none{color:var(--mute);font-weight:500}
-.fw-desk .desk-wrap{padding-top:72px}
+.fw-desk .desk-wrap{padding-top:64px;padding-bottom:8px}
 .fw-desk{border-top:0}
 </style>
 </head>
@@ -232,13 +232,12 @@
 <!-- desk:end -->
 </div></section>
 
-<main class="band fw" style="border-top:2px dashed var(--line)"><div class="wide">
-<h1 class="hand">Featured work</h1>
-<p class="lede">Live pages I own or launched, and the results behind them.</p>
+<main class="band fw" style="border-top:2px dashed var(--line);padding-top:36px"><div class="wide">
+<h1>Featured work</h1>
+<p class="lede">Campaigns and marketing pages I have launched, and the results behind them.</p>
 <div class="grid">
 
 <article class="card">
-<span class="tag">Amazon</span>
 <h2>Amazon Selling Partner plugins in Claude</h2>
 <div class="metric">14K sellers<small>connected, against a 10K launch target (140% of goal)</small></div>
 <p>Launched with Anthropic. Positioning, launch page and content marketing that brought sellers into the plugin.</p>
@@ -246,7 +245,6 @@
 </article>
 
 <article class="card">
-<span class="tag">Amazon</span>
 <h2>Amazon Developer Services site</h2>
 <div class="metric">+110%<small>AI-agent traffic, year over year</small></div>
 <p>Restructured the developer marketing site for AI agents (llms.txt, OpenAPI specs, GEO) and benchmarked answer accuracy across ChatGPT, Claude and Gemini.</p>
@@ -254,30 +252,19 @@
 </article>
 
 <article class="card">
-<span class="tag">Amazon</span>
-<h2>Onboarding and use-case content</h2>
+<h2>Amazon SP API Marketing Website</h2>
 <div class="metric">75% faster<small>time to first API call (3 hours to 45 minutes); use-case adoption up 35%</small></div>
 <p>Ran customer interviews and a user study, then built onboarding pages, solution guides, tutorials and code samples across 6 core SP-API workflows.</p>
 <a class="go" href="https://developer.amazonservices.com">Visit the developer site →</a>
 </article>
 
 <article class="card">
-<span class="tag">Amazon</span>
 <h2>Amazon Seller App</h2>
-<p>Product marketing work for Amazon sellers.</p>
-<a class="go" href="https://sell.amazon.com">Visit sell.amazon.com →</a>
+<p>Amazon's free mobile app for sellers. It syncs with a seller's account so they can track orders, create listings, manage inventory and pricing, and answer customers from their phone.</p>
+<a class="go" href="https://sell.amazon.com/tools/amazon-seller-app">See the Seller app page →</a>
 </article>
 
 <article class="card">
-<span class="tag">Circle</span>
-<h2>Self-serve partner integrations</h2>
-<div class="metric">12 → 4 weeks<small>partner integration time; activation up from 12% to 16%</small></div>
-<p>Reorganized the API documentation and built a self-serve integration flow with sample code. Redesigned onboarding from user interviews and 3 A/B tests.</p>
-<span class="go none">Internal product, no public link</span>
-</article>
-
-<article class="card">
-<span class="tag">Writing</span>
 <h2>Blog and developer relations</h2>
 <p>Technical writing and developer relations content I publish alongside my day job.</p>
 <a class="go" href="/blog/">Read the blog →</a>

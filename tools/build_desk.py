@@ -17,7 +17,7 @@ SECTION = ('<section class="desk-band" aria-label="Rahul\'s desk"><div class="de
 
 def build():
     desk = open(os.path.join(ROOT, 'tools', 'desk.html'), encoding='utf-8').read()
-    pages = ['index.html', 'blog/index.html'] + sorted(glob.glob(os.path.join(ROOT, 'blog', 'posts', '*.html')))
+    pages = ['index.html', 'blog/index.html', 'featured-work/index.html'] + sorted(glob.glob(os.path.join(ROOT, 'blog', 'posts', '*.html')))
     for p in pages:
         path = p if os.path.isabs(p) else os.path.join(ROOT, p)
         s = open(path, encoding='utf-8').read()
