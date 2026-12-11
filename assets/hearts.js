@@ -4,9 +4,7 @@
    Markup:
      <button type="button" class="heart" data-heart-key="KEY">…svg…<span class="heart-n"></span></button>
        Clicking adds 1, shown instantly. On a post page the key can be left out: it's the post's slug.
-     <a href="…" data-heart-for="KEY">…</a>
-       A link to a post or project (a "descriptor"). Clicking it adds 1 to that key.
-   Opening a page adds nothing.
+   Only clicking a heart adds to its count. Opening a page or clicking a link adds nothing.
 
    Keys: a post's slug (e.g. developers-on-tiktok), or project-<name> (e.g. project-calendancer).
    Only the live site counts: anywhere else the numbers stay in this tab, so testing doesn't change them. */
@@ -18,7 +16,7 @@
   var counts = window.__heartCounts = window.__heartCounts || {};
 
   function clean(k) { return String(k || '').replace(/[^A-Za-z0-9_.-]/g, '-').slice(0, 64); }
-  function keyOf(el) { return clean(el.getAttribute('data-heart-key') || el.getAttribute('data-heart-for') || pageSlug); }
+  function keyOf(el) { return clean(el.getAttribute('data-heart-key') || pageSlug); }
   function url(action, key) { return BASE + action + '/' + NS + encodeURIComponent(key); }
 
   function show(key) {
@@ -61,20 +59,16 @@
     b.classList.add('pop');
   }
 
-  // One listener for the whole page: heart clicks and descriptor clicks.
+  // One listener for the whole page: a click on any heart adds 1 to its key.
   if (!window.__heartsBound) {
     window.__heartsBound = true;
     document.addEventListener('click', function (e) {
-      var t = e.target.closest && e.target.closest('.heart, [data-heart-for]');
+      var t = e.target.closest && e.target.closest('.heart');
       if (!t) return;
-      if (t.classList.contains('heart')) {
-        e.preventDefault();
-        e.stopPropagation();
-        add(keyOf(t));
-        pop(t);
-      } else {
-        add(keyOf(t));
-      }
+      e.preventDefault();
+      e.stopPropagation();
+      add(keyOf(t));
+      pop(t);
     }, true);
   }
 

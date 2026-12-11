@@ -116,7 +116,7 @@ def rebuild_lists():
 
     def li(p, pre):
         k = heart_key(p['slug'])
-        return (f'<li><a href="{pre}posts/{p["slug"]}.html" data-heart-for="{k}"><h2>{esc(p["title"])}</h2>'
+        return (f'<li><a href="{pre}posts/{p["slug"]}.html"><h2>{esc(p["title"])}</h2>'
                 f'<p>{esc(p["desc"])}</p></a><div class="meta"><span class="date">{nice(p["date"])}</span>'
                 f'{heart_button(k)}</div></li>')
 
@@ -131,7 +131,7 @@ def rebuild_lists():
     hp = os.path.join(ROOT, 'index.html')
     hs = open(hp, encoding='utf-8').read()
     if '<!-- writings:start -->' in hs:
-        items = '\n'.join(f'<li><a href="/blog/posts/{p["slug"]}.html" data-heart-for="{heart_key(p["slug"])}">{esc(p["title"])}</a>'
+        items = '\n'.join(f'<li><a href="/blog/posts/{p["slug"]}.html">{esc(p["title"])}</a>'
                           f'<div class="meta"><span>{nice(p["date"])}</span>{heart_button(heart_key(p["slug"]))}</div></li>'
                           for p in posts[:HOME_WRITINGS])
         hs = re.sub(r'(<!-- writings:start -->\n)(.*?)(<!-- writings:end -->)', lambda m: m.group(1) + items + '\n' + m.group(3), hs, flags=re.S)
