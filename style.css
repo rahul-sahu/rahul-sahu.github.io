@@ -111,3 +111,18 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 .post-foot p{margin:0 0 8px}
 .tags{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px}
 .tags li{font-size:13px;border:1px solid var(--line);padding:2px 10px;margin:0}
+/* Heart button on blog posts (assets/hearts.js). */
+.hearts{display:flex;align-items:center;gap:12px;margin:24px 0 0;font:500 14px Inter,system-ui,sans-serif;color:var(--mute)}
+.hearts.end{justify-content:center;flex-direction:column;gap:8px;margin:64px 0 0;padding-top:32px;border-top:1px solid var(--line)}
+.heart{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.heart:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.heart:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.heart:focus-visible{outline:3px dashed var(--blue);outline-offset:4px}
+.heart svg{width:22px;height:22px;fill:#fff;stroke:#FF5A36;stroke-width:2;transition:fill .15s}
+.heart:hover svg,.heart.given svg{fill:#FF5A36}
+.heart-n{min-width:1ch;font-variant-numeric:tabular-nums}
+.heart.pop svg{animation:heartpop .35s ease}
+@keyframes heartpop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.heart-float{position:absolute;left:18px;top:-4px;font:700 18px Caveat,cursive;color:#FF5A36;pointer-events:none;animation:heartfloat .8s ease-out forwards}
+@keyframes heartfloat{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-26px)}}
+@media (prefers-reduced-motion:reduce){.heart,.heart svg,.heart-float{animation:none!important;transition:none!important}}

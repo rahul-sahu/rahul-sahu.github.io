@@ -5,6 +5,9 @@
 .desk-wrap{width:min(820px,100%);margin:0 auto;padding:96px 16px 24px}
 .desk-wrap .desk-note{margin:8px 0 0;text-align:center;font:400 15px/1.6 Inter,sans-serif;color:#6B6560}
 .desk-wrap .desk-note a{color:inherit}
+/* On blog pages the desk is the footer. */
+.desk-foot .desk-wrap{padding-bottom:28px}
+.desk-foot .copy{margin:14px 0 0;text-align:center;font:400 13px/1.6 Inter,sans-serif;color:#8A847D}
 .s{stroke:#2B2B2B;stroke-width:3;stroke-linejoin:round;stroke-linecap:round} .thin{stroke:#2B2B2B;stroke-width:2;stroke-linecap:round}
 .scene{position:relative;aspect-ratio:1000/520;container-type:inline-size}
 .hit{position:absolute;display:block;background:none;border:0;padding:0;margin:0;cursor:pointer;font:inherit;color:inherit;text-decoration:none;outline:none}
@@ -18,11 +21,12 @@
 .scene:has(.h-proj:is(:hover,:focus-visible,.on)) .g-proj,.scene:has(.h-work:is(:hover,:focus-visible,.on)) .g-work,.scene:has(.h-write:is(:hover,:focus-visible,.on)) .g-write,.scene:has(.h-code:is(:hover,:focus-visible,.on)) .g-code,.scene:has(.h-chess:is(:hover,.on)) .g-chess,.scene:has(.h-dance:is(:hover,.on)) .g-dance{translate:0 -8px;filter:url(#wo)}
 .h-lived .lift:is(:hover,:focus-visible,.on) .stp{filter:drop-shadow(0 0 0 #FFFFFF) drop-shadow(0 .6cqw .5cqw rgba(43,43,43,.25))} .alt{opacity:0}
 .scene:has(.h-proj:is(:hover,:focus-visible,.on)) .g-proj{animation:tilt .7s ease-in-out infinite}
-.badge{transform-box:fill-box;transform-origin:50% 0} .scene:has(.h-work:is(:hover,:focus-visible,.on)) .badge{animation:bsw .9s ease-in-out infinite}
-@keyframes bsw{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+/* Lanyards: one gentle, damped swing from the hook when you hover, then they settle (no endless jitter). */
+.badge{transform-box:fill-box;transform-origin:50% 0;will-change:rotate} .scene:has(.h-work:is(:hover,:focus-visible,.on)) .badge{animation:bsw 1.8s cubic-bezier(.37,0,.63,1) both}
+@keyframes bsw{0%{rotate:0deg}18%{rotate:4deg}38%{rotate:-3deg}58%{rotate:1.8deg}78%{rotate:-.8deg}100%{rotate:0deg}}
 .scene:has(.h-write:is(:hover,:focus-visible,.on)) .g-write{animation:tilt .5s ease-in-out infinite}
 .scene:has(.h-chess:is(:hover,.on)) .knight{animation:knight 1.3s ease-in-out infinite} .scene:has(.h-dance:is(:hover,.on)) .g-dance{animation:shine .7s ease-in-out infinite}
-.lift{display:block;transition:transform .2s} .h-lived .lift:is(:hover,:focus-visible,.on){transform:translateY(-1.2cqw)} .h-lived .lift{cursor:pointer;outline-offset:3px}
+.lift{display:block;transition:transform .2s;text-decoration:none;color:inherit} .h-lived .lift:is(:hover,:focus-visible,.on){transform:translateY(-1.2cqw)} .h-lived .lift{cursor:pointer;outline-offset:3px}
 .stp{display:block;position:relative;background:#FFFFFF;border:.55cqw dotted #F7F3EA;padding:.6cqw;filter:drop-shadow(0 .25cqw 0 rgba(43,43,43,.25))}
 .stp img{display:block;width:100%;height:auto;border:1px solid rgba(43,43,43,.15);box-sizing:border-box}
 .stc{display:block;margin-top:.45cqw;text-align:center;font:800 clamp(6px,.85cqw,10px)/1 Inter,sans-serif;letter-spacing:.05em;color:#2B2B2B}

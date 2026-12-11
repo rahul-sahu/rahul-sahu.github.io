@@ -30,7 +30,32 @@
 body{margin:0;background:#F7F3EA} a{color:#2B2B2B} a:hover{color:#2F6FDB}
 .bio a{text-decoration:none;border-bottom:2px solid #E2D6BD;padding:0 2px} .bio a:hover{background:#FFF1C9;border-color:#2F6FDB}
 *{box-sizing:border-box}
-html,body{height:100%;overflow:hidden}
+html{scroll-behavior:smooth} body{overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.more-cue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0;text-decoration:none;color:#6B6560;font:700 22px/1 Caveat,cursive;animation:cue 2.4s ease-in-out 2s infinite}
+.more-cue svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.more-cue:hover{color:#2F6FDB}
+@keyframes cue{0%,100%{translate:0 0}50%{translate:0 5px}}
+@media (prefers-reduced-motion:reduce){.more-cue{animation:none}}
+/* Second screen: projects on the left, writings on the right. */
+.more{background:#F7F3EA;border-top:2px dashed #E2D6BD;padding:clamp(56px,9vw,112px) max(5vw,20px) clamp(56px,8vw,96px);color:#2B2B2B;font-family:Merriweather,Georgia,serif}
+.more-grid{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,88px)}
+@media (max-width:760px){.more-grid{grid-template-columns:minmax(0,1fr)}}
+.more h2{margin:0 0 6px;font:700 clamp(38px,4.6vw,48px)/1 Caveat,cursive;color:#2F6FDB;transform:rotate(-2deg);transform-origin:left}
+.more .sub{margin:0 0 20px;font:400 15px/1.6 Inter,sans-serif;color:#6B6560}
+.more ul{list-style:none;margin:0;padding:0}
+.more li{padding:18px 0;border-top:2px dashed #E2D6BD}
+.more li:last-child{border-bottom:2px dashed #E2D6BD}
+.proj li{display:flex;gap:16px;align-items:baseline;justify-content:space-between}
+.proj strong{display:block;font:700 18px/1.35 Merriweather,Georgia,serif}
+.proj p{margin:6px 0 0;font:400 15px/1.6 Inter,sans-serif;color:#4A4A4A}
+.proj a.go,.more .all{flex:none;font:600 14px Inter,sans-serif;color:#2F6FDB;text-decoration:none;white-space:nowrap}
+.proj a.go:hover,.more .all:hover{text-decoration:underline;text-underline-offset:3px}
+.writ a{display:block;font:400 17px/1.45 Merriweather,Georgia,serif;color:#2B2B2B;text-decoration:none}
+.writ a:hover{color:#2F6FDB;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.writ span{display:block;margin-top:6px;font:400 13px Inter,sans-serif;color:#6B6560}
+.more .all{display:inline-block;margin-top:18px}
+.more-foot{max-width:1040px;margin:clamp(56px,8vw,88px) auto 0;font:400 13px Inter,sans-serif;color:#8A847D;text-align:center}
 </style>
 </head>
 <body>
@@ -198,10 +223,10 @@ html,body{height:100%;overflow:hidden}
 
 <div class="hit h-lived" style="left: 52%; top: 4%; width: 37%; display: flex; gap: 2%; align-items: flex-start; cursor: default">
 <span class="lab" style="left: 72%"><svg viewBox="0 0 40 30" aria-hidden="true" style="transform: scaleX(-1)"><path d="M4 6 C 20 4, 30 10, 33 24"></path><path d="M27 19 L33 25 L37 18"></path></svg>Where I've lived<span class="tap-again">(tap again to open)</span></span>
-<a class="lift" href="https://en.wikipedia.org/wiki/Seattle" aria-label="Seattle on Wikipedia" style="width: 23.5%; transition-delay: 0s" target="_blank" rel="noopener"><span class="stp" style="transform: rotate(-6deg)"><span class="tape"></span><img src="/assets/stamps/seattle.svg" alt="" style="background: #E8DCCB"><span class="stc">SEATTLE</span></a></span>
-<a class="lift" href="https://en.wikipedia.org/wiki/New_York_City" aria-label="New York City on Wikipedia" style="width: 23.5%; margin-top: 1.6cqw; transition-delay: .05s" target="_blank" rel="noopener"><span class="stp" style="transform: rotate(4deg)"><span class="tape"></span><img src="/assets/stamps/new-york.svg" alt="" style="background: #DDF3EC"><span class="stc">NEW YORK</span></a></span>
-<a class="lift" href="https://en.wikipedia.org/wiki/Pune" aria-label="Pune on Wikipedia" style="width: 23.5%; margin-top: .4cqw; transition-delay: .1s" target="_blank" rel="noopener"><span class="stp" style="transform: rotate(-3deg)"><span class="tape"></span><img src="/assets/stamps/pune.svg" alt="" style="background: #FFE3D6"><span class="stc">PUNE</span></a></span>
-<a class="lift" href="https://en.wikipedia.org/wiki/Nagpur" aria-label="Nagpur on Wikipedia" style="width: 23.5%; margin-top: 2cqw; transition-delay: .15s" target="_blank" rel="noopener"><span class="stp" style="transform: rotate(5deg)"><span class="tape"></span><img src="/assets/stamps/nagpur.svg" alt="" style="background: #FFF0C2"><span class="stc">NAGPUR</span></a></span>
+<a class="lift" href="https://en.wikipedia.org/wiki/Seattle" aria-label="Seattle on Wikipedia" style="width: 23.5%; transition-delay: 0s" target="_blank" rel="noopener"><span class="stp" style="transform: rotate(-6deg)"><span class="tape"></span><img src="/assets/stamps/seattle.svg" alt="" style="background: #E8DCCB"><span class="stc">SEATTLE</span></span></a>
+<a class="lift" href="https://en.wikipedia.org/wiki/New_York_City" aria-label="New York City on Wikipedia" style="width: 23.5%; margin-top: 1.6cqw; transition-delay: .05s" target="_blank" rel="noopener"><span class="stp" style="transform: rotate(4deg)"><span class="tape"></span><img src="/assets/stamps/new-york.svg" alt="" style="background: #DDF3EC"><span class="stc">NEW YORK</span></span></a>
+<a class="lift" href="https://en.wikipedia.org/wiki/Pune" aria-label="Pune on Wikipedia" style="width: 23.5%; margin-top: .4cqw; transition-delay: .1s" target="_blank" rel="noopener"><span class="stp" style="transform: rotate(-3deg)"><span class="tape"></span><img src="/assets/stamps/pune.svg" alt="" style="background: #FFE3D6"><span class="stc">PUNE</span></span></a>
+<a class="lift" href="https://en.wikipedia.org/wiki/Nagpur" aria-label="Nagpur on Wikipedia" style="width: 23.5%; margin-top: 2cqw; transition-delay: .15s" target="_blank" rel="noopener"><span class="stp" style="transform: rotate(5deg)"><span class="tape"></span><img src="/assets/stamps/nagpur.svg" alt="" style="background: #FFF0C2"><span class="stc">NAGPUR</span></span></a>
 </div>
 
 <a href="https://www.linkedin.com/in/rahul-sahu/" target="_blank" rel="noopener" class="hit h-work" aria-label="Where I've worked, on LinkedIn" style="left: 9.4%; top: 43.8%; width: 25.2%; height: 19.6%">
@@ -213,7 +238,7 @@ html,body{height:100%;overflow:hidden}
 </a>
 
 <a href="https://github.com/rahul-sahu" class="hit h-code" aria-label="Stuff I code, on GitHub" style="left: 44%; top: 43%; width: 21.5%; height: 24%" target="_blank" rel="noopener">
-<span class="lab">I like to build (GitHub)<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M4 6 C 20 4, 30 10, 33 24"></path><path d="M27 19 L33 25 L37 18"></path></svg><span class="tap-again">(tap again to open)</span></span>
+<span class="lab below" style="left: 40%; margin-top: 2.4cqw"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M34 26 C 18 26, 8 20, 6 6"></path><path d="M2 11 L6 5 L11 9"></path></svg>I like to build (GitHub)<span class="tap-again">(tap again to open)</span></span>
 </a>
 
 <span class="hit h-chess" style="left: 66.5%; top: 50%; width: 12%; height: 16%">
@@ -239,7 +264,40 @@ html,body{height:100%;overflow:hidden}
 
 
 
-</div></main>
+</div>
+<a class="more-cue" href="#more" aria-label="See my projects and writings">more below<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+</main>
+
+<section class="more" id="more" aria-label="Projects and writings">
+<div class="more-grid">
+<div class="proj">
+<h2>Stuff I've built</h2>
+<p class="sub">Besides my day job, I like building personal projects.</p>
+<ul>
+<li><div><strong>Calendancer.com</strong><p>My personal passion project. It's Calendly for traveling dance instructors. My friends love it!</p></div><a class="go" href="https://calendancer.com" target="_blank" rel="noopener">Visit →</a></li>
+<li><div><strong>Keyprint</strong><p>A model that learns your typing pattern (like your handwriting), so if someone else types your password, or an agent types it for you, it won't let them in.</p></div><a class="go" href="https://rahul-sahu.github.io/keystroke-dynamics/" target="_blank" rel="noopener">Visit →</a></li>
+<li><div><strong>Spotify Next Hit Song</strong><p>I trained this model to find patterns in trending songs and predict the next hit. It's not very accurate (ha!), but I enjoyed building it.</p></div><a class="go" href="https://github.com/rahul-sahu/spotify-next-hit-song" target="_blank" rel="noopener">GitHub →</a></li>
+</ul>
+<a class="all" href="https://github.com/rahul-sahu" target="_blank" rel="noopener">More on GitHub →</a>
+</div>
+<div class="writ">
+<h2>Things I write</h2>
+<p class="sub">On developer marketing, AI tools and building products.</p>
+<ul>
+<!-- writings:start -->
+<li><a href="/blog/posts/developers-on-tiktok.html">Developers now find you on TikTok/Reels. Your product has 60 seconds to keep them.</a><span>November 30, 2026</span></li>
+<li><a href="/blog/posts/the-art-of-chatting-with-a-robot-prompting-writing-for-pms.html">The Art of Chatting with a Robot: Prompting Writing for PMs</a><span>October 23, 2026</span></li>
+<li><a href="/blog/posts/bami-a-framework-for-evaluating-llm-responses.html">BAMI: A Framework for Evaluating LLM Responses</a><span>September 21, 2026</span></li>
+<li><a href="/blog/posts/prioritizing-product-features-keepin-it-real.html">Prioritizing Product Features — Keepin’ It Real</a><span>August 15, 2023</span></li>
+<li><a href="/blog/posts/ad-tech-what-are-attention-metrics-and-why-do-they-matter.html">Ad Tech — What are Attention Metrics? and why do they Matter?</a><span>August 11, 2023</span></li>
+<li><a href="/blog/posts/ssp-and-dsp-the-dynamic-duo-of-adtech-platforms.html">SSP and DSP: The Dynamic Duo of AdTech Platforms</a><span>June 17, 2023</span></li>
+<!-- writings:end -->
+</ul>
+<a class="all" href="/blog/">All writings →</a>
+</div>
+</div>
+<p class="more-foot">© 2026 Rahul Sahu</p>
+</section>
 
 <script src="/assets/desk.js" defer></script>
 </body>

@@ -9,11 +9,12 @@ The body file is the HTML that goes inside <article class="col">, after the
 title and byline: sections, the contents list, the appendix <details>, etc.
 It can use every class in style.css (toc, lede, nums, ref, apx, details...).
 Run `node tools/og.js <slug> "<title>"` to make the share image.
-Run with --lists-only to just rebuild the post list on blog/index.html.
+Run with --lists-only to just rebuild the post lists (blog/index.html, the home page, llms.txt).
 """
 import argparse, datetime, html, os, re
 
 BASE = 'https://rahul-sahu.github.io/'
+HOME_WRITINGS = 6  # how many posts the home page lists
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = ('<link rel="icon" href="/favicon.ico" sizes="any">\n'
          '<link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">\n'
@@ -71,7 +72,7 @@ def write_post(a):
 <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
-<header class="site band" style="padding-block:20px"><div class="col"><a class="name" href="../../index.html">Rahul Sahu</a><nav><a href="../../blog/index.html" aria-current="page">Blog</a><a href="../../about.html">About</a></nav></div></header>
+<header class="site band" style="padding-block:20px"><div class="col"><a class="name" href="/">Rahul Sahu</a><nav><a href="/blog/" aria-current="page">Writings</a><a href="/">About</a></nav></div></header>
 <main class="band">
   <article class="col">
     <h1>{esc(a.title)}</h1>
@@ -113,6 +114,14 @@ def rebuild_lists():
         s = re.sub(r'(<ul class="posts"[^>]*>\n?)(.*?)(\n?</ul>)', lambda m: m.group(1) + new + m.group(3),
                    s, count=1, flags=re.S)
         open(path, 'w', encoding='utf-8').write(s)
+    # Home page, second screen: the latest writings (right-hand column).
+    hp = os.path.join(ROOT, 'index.html')
+    hs = open(hp, encoding='utf-8').read()
+    if '<!-- writings:start -->' in hs:
+        items = '\n'.join(f'<li><a href="/blog/posts/{p["slug"]}.html">{esc(p["title"])}</a>'
+                          f'<span>{nice(p["date"])}</span></li>' for p in posts[:HOME_WRITINGS])
+        hs = re.sub(r'(<!-- writings:start -->\n)(.*?)(<!-- writings:end -->)', lambda m: m.group(1) + items + '\n' + m.group(3), hs, flags=re.S)
+        open(hp, 'w', encoding='utf-8').write(hs)
     lp = os.path.join(ROOT, 'llms.txt')
     if os.path.exists(lp):
         def md(p):
