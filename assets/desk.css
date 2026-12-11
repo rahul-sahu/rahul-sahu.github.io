@@ -3,7 +3,7 @@
 .desk,.desk *,.desk dialog{box-sizing:border-box}
 .desk-band{background:#F7F3EA;border-top:2px dashed #E2D6BD}
 .desk-wrap{width:min(820px,100%);margin:0 auto;padding:96px 16px 24px}
-.desk-wrap .desk-note{margin:8px 0 0;text-align:center;font:400 15px/1.6 Inter,sans-serif;color:#6B6560}
+.desk-wrap .desk-note{position:relative;z-index:6;margin:8px 0 0;text-align:center;font:400 15px/1.6 Inter,sans-serif;color:#6B6560}
 .desk-wrap .desk-note a{color:inherit}
 /* On blog pages the desk is the footer. */
 .desk-foot .desk-wrap{padding-bottom:28px}
