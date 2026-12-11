@@ -15,6 +15,15 @@
   var pageSlug = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
   var counts = window.__heartCounts = window.__heartCounts || {};
 
+  // Last numbers this browser saw, so returning visitors see counts at once while fresh ones load.
+  var CACHE = 'hearts-v1';
+  var cached = {};
+  try { cached = JSON.parse(localStorage.getItem(CACHE)) || {}; } catch (e) {}
+  function save(key) {
+    if (!LIVE) return;
+    try { cached[key] = counts[key]; localStorage.setItem(CACHE, JSON.stringify(cached)); } catch (e) {}
+  }
+
   function clean(k) { return String(k || '').replace(/[^A-Za-z0-9_.-]/g, '-').slice(0, 64); }
   function keyOf(el) { return clean(el.getAttribute('data-heart-key') || pageSlug); }
   function url(action, key) { return BASE + action + '/' + NS + encodeURIComponent(key); }
@@ -34,6 +43,7 @@
   function add(key) {
     counts[key] = (counts[key] || 0) + 1;
     show(key);
+    save(key);
     if (!LIVE) return;
     var q = queues[key] = queues[key] || { waiting: 0, busy: false };
     q.waiting++;
@@ -47,7 +57,7 @@
         .then(function (d) {
           q.busy = false;
           var v = d && typeof d.value === 'number' ? d.value + q.waiting : null;
-          if (v != null && v > (counts[key] || 0)) { counts[key] = v; show(key); }
+          if (v != null && v > (counts[key] || 0)) { counts[key] = v; show(key); save(key); }
           drain();
         });
     })();
@@ -76,13 +86,17 @@
   var keys = {};
   document.querySelectorAll('.heart').forEach(function (b) { keys[keyOf(b)] = 1; });
   Object.keys(keys).forEach(function (key) {
-    if (counts[key] != null || !LIVE) { show(key); return; }
+    if (counts[key] == null && LIVE && typeof cached[key] === 'number') counts[key] = cached[key];
+    show(key);
+    if (!LIVE) return;
     fetch(url('get', key), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : { value: 0 }; })
       .catch(function () { return null; })
       .then(function (d) {
-        if (d && typeof d.value === 'number' && d.value > (counts[key] || 0)) counts[key] = d.value;
-        show(key);
+        if (!d || typeof d.value !== 'number') return;
+        var q = queues[key];
+        // The server's number wins, unless clicks from this page are still on their way.
+        if (!(q && (q.busy || q.waiting)) || d.value > (counts[key] || 0)) { counts[key] = d.value; show(key); save(key); }
       });
   });
 })();

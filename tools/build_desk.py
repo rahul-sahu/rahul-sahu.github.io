@@ -56,6 +56,8 @@ def blog_page(s, path):
     # The heart component on every blog page (posts and the Writings list).
     if '/assets/hearts.css' not in s:
         s = s.replace('</head>', '<link rel="stylesheet" href="/assets/hearts.css">\n</head>', 1)
+    if 'abacus.jasoncameron.dev' not in s:  # start connecting to the counter service early
+        s = s.replace('<link rel="stylesheet" href="/assets/hearts.css">', '<link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin>\n<link rel="stylesheet" href="/assets/hearts.css">', 1)
     if '/assets/hearts.js' not in s:
         s = s.replace('</head>', '<script src="/assets/hearts.js" defer></script>\n</head>', 1)
     return s
