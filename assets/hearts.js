@@ -28,12 +28,20 @@
   function keyOf(el) { return clean(el.getAttribute('data-heart-key') || pageSlug); }
   function url(action, key) { return BASE + action + '/' + NS + encodeURIComponent(key); }
 
-  function show(key) {
+  // fade: true when a loaded number first appears (clicks update instantly, without a fade).
+  function show(key, fade) {
     var n = counts[key];
     document.querySelectorAll('.heart').forEach(function (b) {
       if (keyOf(b) !== key) return;
       var c = b.querySelector('.heart-n');
-      if (c) c.textContent = n ? n.toLocaleString('en-US') : '';
+      if (!c) return;
+      var text = n ? n.toLocaleString('en-US') : '';
+      if (fade && !c.textContent && text) {
+        c.classList.remove('fade-in');
+        void c.offsetWidth; // restart the animation
+        c.classList.add('fade-in');
+      }
+      c.textContent = text;
       b.setAttribute('aria-label', n ? 'Send a heart (' + n + ' so far)' : 'Send a heart');
     });
   }
@@ -96,7 +104,7 @@
         if (!d || typeof d.value !== 'number') return;
         var q = queues[key];
         // The server's number wins, unless clicks from this page are still on their way.
-        if (!(q && (q.busy || q.waiting)) || d.value > (counts[key] || 0)) { counts[key] = d.value; show(key); save(key); }
+        if (!(q && (q.busy || q.waiting)) || d.value > (counts[key] || 0)) { counts[key] = d.value; show(key, true); save(key); }
       });
   });
 })();
