@@ -11,7 +11,8 @@ It can use every class in style.css (toc, lede, nums, ref, apx, details...).
 Run `node tools/og.js <slug> "<title>"` to make the share image.
 Run with --lists-only to just rebuild the post lists (blog/index.html, the home page, llms.txt).
 """
-import argparse, datetime, html, os, re
+import argparse, datetime, html, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 BASE = 'https://rahul-sahu.github.io/'
 HOME_WRITINGS = 6  # how many posts the home page lists
@@ -29,6 +30,16 @@ const fromHash=()=>openOne(location.hash.slice(1));
 window.addEventListener('hashchange',fromHash);fromHash();
 }
 </script>"""
+
+
+def heart_key(slug):
+    return re.sub(r'[^A-Za-z0-9_.-]', '-', slug)[:64]
+
+
+def heart_button(key, small=True):
+    from build_desk import HEART_SVG
+    cls = 'heart sm' if small else 'heart'
+    return f'<button type="button" class="{cls}" data-heart-key="{key}">{HEART_SVG}<span class="heart-n"></span></button>'
 
 
 def esc(s):
@@ -104,8 +115,10 @@ def rebuild_lists():
     posts.sort(key=lambda p: p['date'], reverse=True)
 
     def li(p, pre):
-        return (f'<li><a href="{pre}posts/{p["slug"]}.html"><h2>{esc(p["title"])}</h2>'
-                f'<p>{esc(p["desc"])}</p><span class="date">{nice(p["date"])}</span></a></li>')
+        k = heart_key(p['slug'])
+        return (f'<li><a href="{pre}posts/{p["slug"]}.html" data-heart-for="{k}"><h2>{esc(p["title"])}</h2>'
+                f'<p>{esc(p["desc"])}</p></a><div class="meta"><span class="date">{nice(p["date"])}</span>'
+                f'{heart_button(k)}</div></li>')
 
     for f, pre, items in [('blog/index.html', '', posts)]:
         path = os.path.join(ROOT, f)
@@ -118,8 +131,9 @@ def rebuild_lists():
     hp = os.path.join(ROOT, 'index.html')
     hs = open(hp, encoding='utf-8').read()
     if '<!-- writings:start -->' in hs:
-        items = '\n'.join(f'<li><a href="/blog/posts/{p["slug"]}.html">{esc(p["title"])}</a>'
-                          f'<span>{nice(p["date"])}</span></li>' for p in posts[:HOME_WRITINGS])
+        items = '\n'.join(f'<li><a href="/blog/posts/{p["slug"]}.html" data-heart-for="{heart_key(p["slug"])}">{esc(p["title"])}</a>'
+                          f'<div class="meta"><span>{nice(p["date"])}</span>{heart_button(heart_key(p["slug"]))}</div></li>'
+                          for p in posts[:HOME_WRITINGS])
         hs = re.sub(r'(<!-- writings:start -->\n)(.*?)(<!-- writings:end -->)', lambda m: m.group(1) + items + '\n' + m.group(3), hs, flags=re.S)
         open(hp, 'w', encoding='utf-8').write(hs)
     lp = os.path.join(ROOT, 'llms.txt')

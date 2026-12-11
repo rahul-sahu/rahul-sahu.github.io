@@ -13,7 +13,7 @@ h4{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:15px;margin:
 p{margin:0 0 20px}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--blue)}
-.hand{font-family:Caveat,cursive;font-weight:700;color:var(--blue);font-size:clamp(44px,6vw,60px);letter-spacing:0;line-height:1}
+.hand{font-family:"Source Serif 4",Georgia,serif;font-weight:500;color:var(--ink);font-size:clamp(34px,5vw,52px);letter-spacing:-.015em;line-height:1.12}
 .by{font:500 15px Inter,system-ui,sans-serif;color:var(--mute);margin:20px 0 0}
 .toc{font:15px/1.6 Inter,system-ui,sans-serif;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:40px 0 44px;padding:18px 0}
 .toc span{display:block;color:var(--mute);font-weight:500;margin-bottom:6px}
@@ -79,7 +79,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 .site{font:500 15px Inter,system-ui,sans-serif;border-bottom:2px dashed var(--line)}
 .site .col{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .site a{text-decoration:none}
-.site .name{display:inline-block;font:700 34px/1 Caveat,cursive;color:var(--ink);transform:rotate(-4deg)}
+.site .name{display:inline-block;font:700 40px/1 Caveat,cursive;color:var(--ink);transform:rotate(-4deg)}
 .site .name:hover{color:var(--ink)}
 .site nav a{color:var(--mute);margin-left:16px}
 .foot{font:14px Inter,system-ui,sans-serif;color:var(--mute);border-top:2px dashed var(--line)}
@@ -91,6 +91,9 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 .posts h2{margin:0 0 8px}
 .posts a:hover h2{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .posts p{margin:0;color:var(--mute);font-size:17px}
+.posts .meta{display:flex;align-items:center;gap:10px;margin-top:10px}
+.posts .meta .date{margin-top:0}
+.posts .meta .heart.sm{margin:0}
 .posts .date{font:13px Inter,system-ui,sans-serif;color:var(--mute);margin-top:10px;display:block}
 .site nav a[aria-current=page]{color:var(--ink)}
 .prose h2{margin:48px 0 14px}
@@ -107,22 +110,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 .post-cover{margin:28px 0 36px}
 .post-cover img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--soft)}
 .post-cover figcaption{text-align:left}
-.post-foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font:15px/1.6 Inter,system-ui,sans-serif;color:var(--mute)}
+.post-foot{margin-top:48px;padding-top:20px;border-top:2px dashed var(--line);font:15px/1.6 Inter,system-ui,sans-serif;color:var(--mute)}
 .post-foot p{margin:0 0 8px}
 .tags{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px}
 .tags li{font-size:13px;border:1px solid var(--line);padding:2px 10px;margin:0}
-/* Heart button on blog posts (assets/hearts.js). */
-.hearts{display:flex;align-items:center;gap:12px;margin:24px 0 0;font:500 14px Inter,system-ui,sans-serif;color:var(--mute)}
-.hearts.end{justify-content:center;flex-direction:column;gap:8px;margin:64px 0 0;padding-top:32px;border-top:1px solid var(--line)}
-.heart{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.heart:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
-.heart:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.heart:focus-visible{outline:3px dashed var(--blue);outline-offset:4px}
-.heart svg{width:22px;height:22px;fill:#fff;stroke:#FF5A36;stroke-width:2;transition:fill .15s}
-.heart:hover svg,.heart.given svg{fill:#FF5A36}
-.heart-n{min-width:1ch;font-variant-numeric:tabular-nums}
-.heart.pop svg{animation:heartpop .35s ease}
-@keyframes heartpop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
-.heart-float{position:absolute;left:18px;top:-4px;font:700 18px Caveat,cursive;color:#FF5A36;pointer-events:none;animation:heartfloat .8s ease-out forwards}
-@keyframes heartfloat{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-26px)}}
-@media (prefers-reduced-motion:reduce){.heart,.heart svg,.heart-float{animation:none!important;transition:none!important}}

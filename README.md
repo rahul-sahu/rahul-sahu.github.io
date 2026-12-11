@@ -4,7 +4,7 @@ Rahul Sahu's personal website, with the blog under `/blog`.
 
 - `index.html`: home page (the illustrated desk; self-contained, doesn't use `style.css`)
 - `tools/desk.html`: the illustrated desk. It's copied into the home page, the unlisted `featured-work/` page and the footer of every blog page by `python3 tools/build_desk.py` (the post tool runs it for you); styles and behaviour are in `assets/desk.css` and `assets/desk.js`
-- `assets/hearts.js`: the heart button on blog posts. Counts are kept by the free Abacus counter API; opening a post adds 1 and every click adds 1. It only counts on the live site
+- `assets/hearts.js` + `assets/hearts.css`: the heart (with a count) on posts and projects. One count per post (its slug) or project (`project-<name>`), kept by the free Abacus counter API. Clicking a heart adds 1 instantly; clicking a post or project link (`data-heart-for`) adds 1; opening a page adds nothing. It only counts on the live site
 - `llms.txt`: a plain summary of Rahul for AI agents; its Writing list is updated by `tools/new_post.py`
 - `assets/stamps/`: stamp pictures for the home page (Fluent Emoji by Microsoft, MIT licence)
 - `about.html`: about page

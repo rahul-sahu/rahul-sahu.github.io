@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="/assets/desk.css">
 <script src="/assets/desk.js" defer></script>
+<link rel="stylesheet" href="/assets/hearts.css">
 <script src="/assets/hearts.js" defer></script>
 </head>
 <body>
@@ -38,7 +39,7 @@
   <article class="col prose">
     <h1>20 minutes to 60 seconds: Using Memoization to decrease process execution time.</h1>
     <p class="by">By Rahul Sahu · July 12, 2021</p>
-    <!-- hearts:top --><div class="hearts"><button type="button" class="heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></div>
+    <!-- hearts:top --><div class="hearts"><button type="button" class="heart" data-heart-key="20-minutes-to-60-seconds-using-memoization-to-decrease-process"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></div>
 <p>The Realization for using simple techniques to solve complex problems</p>
 <figure><img src="https://cdn-images-1.medium.com/max/800/1*Zikr1fC9xmlUf4NjzT0Dug.jpeg" alt="" width="3308" height="4135" loading="lazy"><figcaption>Photo by <a href="https://unsplash.com/@jdiegoph?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" rel="noopener">Diego PH</a> on <a href="https://unsplash.com/s/visual/b4c41621-7743-42ea-97d2-3bd64a64ac32?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" rel="noopener">Unsplash</a></figcaption></figure>
 <p>In the e-commerce domain, it’s pretty common to use <a href="https://www.shipbob.com/blog/shipping-api/#:~:text=Shipping%20APIs%20enable%20you%20to,is%20transferred%20to%20your%20software." rel="noopener">Shipping API</a> for calculating the shipping method and the shipping cost. Depending upon the request, the average response time for this is usually in the range of 400ms to 3000ms (0.4 seconds to 3 seconds). For storefronts, it’s considerably good since it’s an asynchronous request and doesn’t affect the page speed on store checkouts.</p>
@@ -67,7 +68,7 @@
       <p>Originally published on <a href="https://medium.com/@rahul_sahu/20-minutes-to-60-seconds-using-memoization-to-decrease-process-execution-time-f8a8af7ed1ac" rel="noopener">Medium</a> on July 12, 2021.</p>
       <p><a href="../index.html">All posts</a></p>
     </footer>
-    <!-- hearts:end --><div class="hearts end"><button type="button" class="heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button><span>Liked it? Send a heart. Click as many times as you like.</span></div>
+    <!-- hearts:end --><div class="hearts end"><button type="button" class="heart" data-heart-key="20-minutes-to-60-seconds-using-memoization-to-decrease-process"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></div>
   </article>
 </main>
 <footer class="desk-band desk-foot" aria-label="Rahul's desk"><div class="desk-wrap">
@@ -243,7 +244,7 @@
 </a>
 
 <a href="https://github.com/rahul-sahu" class="hit h-code" aria-label="Stuff I code, on GitHub" style="left: 44%; top: 43%; width: 21.5%; height: 24%" target="_blank" rel="noopener">
-<span class="lab below" style="left: 40%; margin-top: 2.4cqw"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M34 26 C 18 26, 8 20, 6 6"></path><path d="M2 11 L6 5 L11 9"></path></svg>I like to build (GitHub)<span class="tap-again">(tap again to open)</span></span>
+<span class="lab below" style="left: 50%; transform: translateX(-50%); margin-top: 2.4cqw"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M34 26 C 18 26, 8 20, 6 6"></path><path d="M2 11 L6 5 L11 9"></path></svg>I like to build (GitHub)<span class="tap-again">(tap again to open)</span></span>
 </a>
 
 <span class="hit h-chess" style="left: 66.5%; top: 50%; width: 12%; height: 16%">
@@ -251,16 +252,17 @@
 </span>
 
 <span class="hit h-dance" style="left: 78%; top: 46%; width: 10%; height: 19%">
-<span class="lab below" style="left: 45%; margin-top: 4cqw"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M34 26 C 18 26, 8 20, 6 6"></path><path d="M2 11 L6 5 L11 9"></path></svg>Competitive bachata dancer</span>
+<span class="lab below" style="left: auto; right: 30%; margin-top: 4cqw">Competitive bachata dancer<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M6 26 C 22 26, 32 20, 34 6"></path><path d="M29 10 L34 5 L38 11"></path></svg></span>
 </span>
 </div>
 <dialog id="panel-projects" aria-labelledby="t-projects">
-<div class="dh"><h2 id="t-projects">Stuff I&#x27;ve built</h2><button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"></path></svg></button></div>
-<p class="intro">Besides my day job, I like building personal projects. Here are a few.</p>
+<div class="dh"><h2 id="t-projects">Personal Projects</h2><button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"></path></svg></button></div>
+<p class="intro">A few things I've built outside my day job.</p>
 <ul>
-<li><div><strong>Calendancer.com</strong><span>My personal passion project. It's Calendly for traveling dance instructors. My friends love it!</span></div><a href="https://calendancer.com" target="_blank" rel="noopener">Visit →</a></li>
-<li><div><strong>Keyprint</strong><span>A model that learns your typing pattern (like your handwriting), so if someone else types your password, or an agent types it for you, it won't let them in.</span></div><a href="https://rahul-sahu.github.io/keystroke-dynamics/" target="_blank" rel="noopener">Visit →</a></li>
-<li><div><strong>Spotify Next Hit Song</strong><span>I trained this model to find patterns in trending songs and predict the next hit. It's not very accurate (ha!), but I enjoyed building it.</span></div><a href="https://github.com/rahul-sahu/spotify-next-hit-song" target="_blank" rel="noopener">GitHub →</a></li>
+<li><div><strong>Day on Paper</strong><span>Print a fun, two-page morning newspaper made just for you: your schedule, your people, delightful news, and puzzles. It's open source.</span><button type="button" class="heart sm" data-heart-key="project-day-on-paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></div><a href="https://rahul-sahu.github.io/day-on-paper/" data-heart-for="project-day-on-paper" target="_blank" rel="noopener">Visit →</a></li>
+<li><div><strong>Calendancer.com</strong><span>My personal passion project. It's Calendly for traveling dance instructors. My friends love it!</span><button type="button" class="heart sm" data-heart-key="project-calendancer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></div><a href="https://calendancer.com" data-heart-for="project-calendancer" target="_blank" rel="noopener">Visit →</a></li>
+<li><div><strong>Keyprint</strong><span>A model that learns your typing pattern (like your handwriting), so if someone else types your password, or an agent types it for you, it won't let them in.</span><button type="button" class="heart sm" data-heart-key="project-keyprint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></div><a href="https://rahul-sahu.github.io/keystroke-dynamics/" data-heart-for="project-keyprint" target="_blank" rel="noopener">Visit →</a></li>
+<li><div><strong>Spotify Next Hit Song</strong><span>I trained this model to find patterns in trending songs and predict the next hit. It's not very accurate (ha!), but I enjoyed building it.</span><button type="button" class="heart sm" data-heart-key="project-spotify-next-hit-song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></div><a href="https://github.com/rahul-sahu/spotify-next-hit-song" data-heart-for="project-spotify-next-hit-song" target="_blank" rel="noopener">GitHub →</a></li>
 </ul>
 </dialog>
 </div>

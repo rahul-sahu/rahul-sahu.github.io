@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Inter:wght@400;600;800&amp;family=Merriweather:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Inter:wght@400;600;800&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap">
 <!-- Stamp illustrations: Fluent Emoji by Microsoft (MIT licence), https://github.com/microsoft/fluentui-emoji -->
 <link rel="stylesheet" href="/assets/desk.css">
 <style>
@@ -38,28 +38,33 @@ html{scroll-behavior:smooth} body{overflow-x:clip}
 @keyframes cue{0%,100%{translate:0 0}50%{translate:0 5px}}
 @media (prefers-reduced-motion:reduce){.more-cue{animation:none}}
 /* Second screen: projects on the left, writings on the right. */
-.more{background:#F7F3EA;border-top:2px dashed #E2D6BD;padding:clamp(56px,9vw,112px) max(5vw,20px) clamp(56px,8vw,96px);color:#2B2B2B;font-family:Merriweather,Georgia,serif}
+.more{background:#F7F3EA;border-top:2px dashed #E2D6BD;padding:clamp(56px,9vw,112px) max(5vw,20px) clamp(56px,8vw,96px);color:#2B2B2B;font-family:"Source Serif 4",Georgia,serif}
 .more-grid{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,88px)}
 @media (max-width:760px){.more-grid{grid-template-columns:minmax(0,1fr)}}
-.more h2{margin:0 0 6px;font:700 clamp(38px,4.6vw,48px)/1 Caveat,cursive;color:#2F6FDB;transform:rotate(-2deg);transform-origin:left}
+.more h2{margin:0 0 8px;font:500 clamp(25px,2.8vw,30px)/1.25 "Source Serif 4",Georgia,serif;color:#2B2B2B;letter-spacing:-.01em}
 .more .sub{margin:0 0 20px;font:400 15px/1.6 Inter,sans-serif;color:#6B6560}
 .more ul{list-style:none;margin:0;padding:0}
 .more li{padding:18px 0;border-top:2px dashed #E2D6BD}
 .more li:last-child{border-bottom:2px dashed #E2D6BD}
-.proj li{display:flex;gap:16px;align-items:baseline;justify-content:space-between}
-.proj strong{display:block;font:700 18px/1.35 Merriweather,Georgia,serif}
+.proj li a{display:block;color:#2B2B2B;text-decoration:none}
+.proj li a:hover strong{color:#2F6FDB;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.proj strong{display:block;font:500 19px/1.4 "Source Serif 4",Georgia,serif}
 .proj p{margin:6px 0 0;font:400 15px/1.6 Inter,sans-serif;color:#4A4A4A}
 .proj a.go,.more .all{flex:none;font:600 14px Inter,sans-serif;color:#2F6FDB;text-decoration:none;white-space:nowrap}
 .proj a.go:hover,.more .all:hover{text-decoration:underline;text-underline-offset:3px}
-.writ a{display:block;font:400 17px/1.45 Merriweather,Georgia,serif;color:#2B2B2B;text-decoration:none}
+.writ a{display:block;font:500 19px/1.4 "Source Serif 4",Georgia,serif;color:#2B2B2B;text-decoration:none}
 .writ a:hover{color:#2F6FDB;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.writ span{display:block;margin-top:6px;font:400 13px Inter,sans-serif;color:#6B6560}
+.writ .meta{display:flex;align-items:center;gap:10px;margin-top:6px}
+.writ .meta .heart.sm{margin:0}
+.writ span{display:block;font:400 13px Inter,sans-serif;color:#6B6560}
 .more .all{display:inline-block;margin-top:18px}
 .more-foot{max-width:1040px;margin:clamp(56px,8vw,88px) auto 0;font:400 13px Inter,sans-serif;color:#8A847D;text-align:center}
 </style>
+<link rel="stylesheet" href="/assets/hearts.css">
+<script src="/assets/hearts.js" defer></script>
 </head>
 <body>
-<main class="page" style="position: relative; height: 100vh; height: 100dvh; overflow: hidden; box-sizing: border-box; padding: 76px 24px 10vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #F7F3EA; color: #2B2B2B; font-family: Merriweather, Georgia, serif">
+<main class="page" style="position: relative; height: 100vh; height: 100dvh; overflow: hidden; box-sizing: border-box; padding: 76px 24px 10vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #F7F3EA; color: #2B2B2B; font-family: 'Source Serif 4', Georgia, serif">
 
 
 <p style="position: absolute; top: 22px; left: 28px; margin: 0; font-family: Caveat, cursive; font-weight: 700; font-size: 40px; line-height: 1; color: #2B2B2B; transform: rotate(-4deg)">Rahul Sahu</p>
@@ -238,7 +243,7 @@ html{scroll-behavior:smooth} body{overflow-x:clip}
 </a>
 
 <a href="https://github.com/rahul-sahu" class="hit h-code" aria-label="Stuff I code, on GitHub" style="left: 44%; top: 43%; width: 21.5%; height: 24%" target="_blank" rel="noopener">
-<span class="lab below" style="left: 40%; margin-top: 2.4cqw"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M34 26 C 18 26, 8 20, 6 6"></path><path d="M2 11 L6 5 L11 9"></path></svg>I like to build (GitHub)<span class="tap-again">(tap again to open)</span></span>
+<span class="lab below" style="left: 50%; transform: translateX(-50%); margin-top: 2.4cqw"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M34 26 C 18 26, 8 20, 6 6"></path><path d="M2 11 L6 5 L11 9"></path></svg>I like to build (GitHub)<span class="tap-again">(tap again to open)</span></span>
 </a>
 
 <span class="hit h-chess" style="left: 66.5%; top: 50%; width: 12%; height: 16%">
@@ -246,16 +251,17 @@ html{scroll-behavior:smooth} body{overflow-x:clip}
 </span>
 
 <span class="hit h-dance" style="left: 78%; top: 46%; width: 10%; height: 19%">
-<span class="lab below" style="left: 45%; margin-top: 4cqw"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M34 26 C 18 26, 8 20, 6 6"></path><path d="M2 11 L6 5 L11 9"></path></svg>Competitive bachata dancer</span>
+<span class="lab below" style="left: auto; right: 30%; margin-top: 4cqw">Competitive bachata dancer<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M6 26 C 22 26, 32 20, 34 6"></path><path d="M29 10 L34 5 L38 11"></path></svg></span>
 </span>
 </div>
 <dialog id="panel-projects" aria-labelledby="t-projects">
-<div class="dh"><h2 id="t-projects">Stuff I&#x27;ve built</h2><button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"></path></svg></button></div>
-<p class="intro">Besides my day job, I like building personal projects. Here are a few.</p>
+<div class="dh"><h2 id="t-projects">Personal Projects</h2><button type="button" class="x" data-close aria-label="Close"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"></path></svg></button></div>
+<p class="intro">A few things I've built outside my day job.</p>
 <ul>
-<li><div><strong>Calendancer.com</strong><span>My personal passion project. It's Calendly for traveling dance instructors. My friends love it!</span></div><a href="https://calendancer.com" target="_blank" rel="noopener">Visit →</a></li>
-<li><div><strong>Keyprint</strong><span>A model that learns your typing pattern (like your handwriting), so if someone else types your password, or an agent types it for you, it won't let them in.</span></div><a href="https://rahul-sahu.github.io/keystroke-dynamics/" target="_blank" rel="noopener">Visit →</a></li>
-<li><div><strong>Spotify Next Hit Song</strong><span>I trained this model to find patterns in trending songs and predict the next hit. It's not very accurate (ha!), but I enjoyed building it.</span></div><a href="https://github.com/rahul-sahu/spotify-next-hit-song" target="_blank" rel="noopener">GitHub →</a></li>
+<li><div><strong>Day on Paper</strong><span>Print a fun, two-page morning newspaper made just for you: your schedule, your people, delightful news, and puzzles. It's open source.</span><button type="button" class="heart sm" data-heart-key="project-day-on-paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></div><a href="https://rahul-sahu.github.io/day-on-paper/" data-heart-for="project-day-on-paper" target="_blank" rel="noopener">Visit →</a></li>
+<li><div><strong>Calendancer.com</strong><span>My personal passion project. It's Calendly for traveling dance instructors. My friends love it!</span><button type="button" class="heart sm" data-heart-key="project-calendancer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></div><a href="https://calendancer.com" data-heart-for="project-calendancer" target="_blank" rel="noopener">Visit →</a></li>
+<li><div><strong>Keyprint</strong><span>A model that learns your typing pattern (like your handwriting), so if someone else types your password, or an agent types it for you, it won't let them in.</span><button type="button" class="heart sm" data-heart-key="project-keyprint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></div><a href="https://rahul-sahu.github.io/keystroke-dynamics/" data-heart-for="project-keyprint" target="_blank" rel="noopener">Visit →</a></li>
+<li><div><strong>Spotify Next Hit Song</strong><span>I trained this model to find patterns in trending songs and predict the next hit. It's not very accurate (ha!), but I enjoyed building it.</span><button type="button" class="heart sm" data-heart-key="project-spotify-next-hit-song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></div><a href="https://github.com/rahul-sahu/spotify-next-hit-song" data-heart-for="project-spotify-next-hit-song" target="_blank" rel="noopener">GitHub →</a></li>
 </ul>
 </dialog>
 </div>
@@ -271,26 +277,27 @@ html{scroll-behavior:smooth} body{overflow-x:clip}
 <section class="more" id="more" aria-label="Projects and writings">
 <div class="more-grid">
 <div class="proj">
-<h2>Stuff I've built</h2>
-<p class="sub">Besides my day job, I like building personal projects.</p>
+<h2>Personal Projects</h2>
+<p class="sub">A few things I've built outside my day job.</p>
 <ul>
-<li><div><strong>Calendancer.com</strong><p>My personal passion project. It's Calendly for traveling dance instructors. My friends love it!</p></div><a class="go" href="https://calendancer.com" target="_blank" rel="noopener">Visit →</a></li>
-<li><div><strong>Keyprint</strong><p>A model that learns your typing pattern (like your handwriting), so if someone else types your password, or an agent types it for you, it won't let them in.</p></div><a class="go" href="https://rahul-sahu.github.io/keystroke-dynamics/" target="_blank" rel="noopener">Visit →</a></li>
-<li><div><strong>Spotify Next Hit Song</strong><p>I trained this model to find patterns in trending songs and predict the next hit. It's not very accurate (ha!), but I enjoyed building it.</p></div><a class="go" href="https://github.com/rahul-sahu/spotify-next-hit-song" target="_blank" rel="noopener">GitHub →</a></li>
+<li><a href="https://rahul-sahu.github.io/day-on-paper/" data-heart-for="project-day-on-paper" target="_blank" rel="noopener"><strong>Day on Paper</strong><p>Print a fun, two-page morning newspaper made just for you: your schedule, your people, delightful news, and puzzles. It's open source.</p></a><button type="button" class="heart sm" data-heart-key="project-day-on-paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></li>
+<li><a href="https://calendancer.com" data-heart-for="project-calendancer" target="_blank" rel="noopener"><strong>Calendancer.com</strong><p>My personal passion project. It's Calendly for traveling dance instructors. My friends love it!</p></a><button type="button" class="heart sm" data-heart-key="project-calendancer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></li>
+<li><a href="https://rahul-sahu.github.io/keystroke-dynamics/" data-heart-for="project-keyprint" target="_blank" rel="noopener"><strong>Keyprint</strong><p>A model that learns your typing pattern (like your handwriting), so if someone else types your password, or an agent types it for you, it won't let them in.</p></a><button type="button" class="heart sm" data-heart-key="project-keyprint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></li>
+<li><a href="https://github.com/rahul-sahu/spotify-next-hit-song" data-heart-for="project-spotify-next-hit-song" target="_blank" rel="noopener"><strong>Spotify Next Hit Song</strong><p>I trained this model to find patterns in trending songs and predict the next hit. It's not very accurate (ha!), but I enjoyed building it.</p></a><button type="button" class="heart sm" data-heart-key="project-spotify-next-hit-song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></li>
 </ul>
 <a class="all" href="https://github.com/rahul-sahu" target="_blank" rel="noopener">More on GitHub →</a>
 </div>
 <div class="writ">
-<h2>Things I write</h2>
+<h2>Writings</h2>
 <p class="sub">On developer marketing, AI tools and building products.</p>
 <ul>
 <!-- writings:start -->
-<li><a href="/blog/posts/developers-on-tiktok.html">Developers now find you on TikTok/Reels. Your product has 60 seconds to keep them.</a><span>November 30, 2026</span></li>
-<li><a href="/blog/posts/the-art-of-chatting-with-a-robot-prompting-writing-for-pms.html">The Art of Chatting with a Robot: Prompting Writing for PMs</a><span>October 23, 2026</span></li>
-<li><a href="/blog/posts/bami-a-framework-for-evaluating-llm-responses.html">BAMI: A Framework for Evaluating LLM Responses</a><span>September 21, 2026</span></li>
-<li><a href="/blog/posts/prioritizing-product-features-keepin-it-real.html">Prioritizing Product Features — Keepin’ It Real</a><span>August 15, 2023</span></li>
-<li><a href="/blog/posts/ad-tech-what-are-attention-metrics-and-why-do-they-matter.html">Ad Tech — What are Attention Metrics? and why do they Matter?</a><span>August 11, 2023</span></li>
-<li><a href="/blog/posts/ssp-and-dsp-the-dynamic-duo-of-adtech-platforms.html">SSP and DSP: The Dynamic Duo of AdTech Platforms</a><span>June 17, 2023</span></li>
+<li><a href="/blog/posts/developers-on-tiktok.html" data-heart-for="developers-on-tiktok">Developers now find you on TikTok/Reels. Your product has 60 seconds to keep them.</a><div class="meta"><span>November 30, 2026</span><button type="button" class="heart sm" data-heart-key="developers-on-tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></div></li>
+<li><a href="/blog/posts/the-art-of-chatting-with-a-robot-prompting-writing-for-pms.html" data-heart-for="the-art-of-chatting-with-a-robot-prompting-writing-for-pms">The Art of Chatting with a Robot: Prompting Writing for PMs</a><div class="meta"><span>October 23, 2026</span><button type="button" class="heart sm" data-heart-key="the-art-of-chatting-with-a-robot-prompting-writing-for-pms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></div></li>
+<li><a href="/blog/posts/bami-a-framework-for-evaluating-llm-responses.html" data-heart-for="bami-a-framework-for-evaluating-llm-responses">BAMI: A Framework for Evaluating LLM Responses</a><div class="meta"><span>September 21, 2026</span><button type="button" class="heart sm" data-heart-key="bami-a-framework-for-evaluating-llm-responses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></div></li>
+<li><a href="/blog/posts/prioritizing-product-features-keepin-it-real.html" data-heart-for="prioritizing-product-features-keepin-it-real">Prioritizing Product Features — Keepin’ It Real</a><div class="meta"><span>August 15, 2023</span><button type="button" class="heart sm" data-heart-key="prioritizing-product-features-keepin-it-real"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></div></li>
+<li><a href="/blog/posts/ad-tech-what-are-attention-metrics-and-why-do-they-matter.html" data-heart-for="ad-tech-what-are-attention-metrics-and-why-do-they-matter">Ad Tech — What are Attention Metrics? and why do they Matter?</a><div class="meta"><span>August 11, 2023</span><button type="button" class="heart sm" data-heart-key="ad-tech-what-are-attention-metrics-and-why-do-they-matter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></div></li>
+<li><a href="/blog/posts/ssp-and-dsp-the-dynamic-duo-of-adtech-platforms.html" data-heart-for="ssp-and-dsp-the-dynamic-duo-of-adtech-platforms">SSP and DSP: The Dynamic Duo of AdTech Platforms</a><div class="meta"><span>June 17, 2023</span><button type="button" class="heart sm" data-heart-key="ssp-and-dsp-the-dynamic-duo-of-adtech-platforms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg><span class="heart-n"></span></button></div></li>
 <!-- writings:end -->
 </ul>
 <a class="all" href="/blog/">All writings →</a>

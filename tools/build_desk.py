@@ -9,7 +9,6 @@ import datetime, glob, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LINKS = '<link rel="stylesheet" href="/assets/desk.css">\n<script src="/assets/desk.js" defer></script>\n'
-HEARTS_JS = '<script src="/assets/hearts.js" defer></script>\n'
 
 
 def header(current):
@@ -29,10 +28,10 @@ def footer(year):
 
 HEART_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.8 4.5 7.2 4.5c2 0 '
              '3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.3 4.4 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>')
-HEART_BTN = f'<button type="button" class="heart">{HEART_SVG}<span class="heart-n"></span></button>'
-HEART_TOP = f'<!-- hearts:top --><div class="hearts">{HEART_BTN}</div>'
-HEART_END = (f'<!-- hearts:end --><div class="hearts end">{HEART_BTN}'
-             '<span>Liked it? Send a heart. Click as many times as you like.</span></div>')
+
+
+def heart_btn(key):
+    return f'<button type="button" class="heart" data-heart-key="{key}">{HEART_SVG}<span class="heart-n"></span></button>'
 
 
 def blog_page(s, path):
@@ -48,14 +47,17 @@ def blog_page(s, path):
                        lambda m: footer(year), s, count=1, flags=re.S)
         if not n:
             s = re.sub(r'<footer class="foot band".*?</footer>', lambda m: footer(year), s, count=1, flags=re.S)
-    # Hearts on posts: one under the byline, one at the end.
+    # Hearts on posts: one under the byline, one at the end (key = the post's slug).
     if is_post:
-        if '<!-- hearts:top -->' not in s:
-            s = re.sub(r'(<p class="by">.*?</p>)', lambda m: m.group(1) + '\n    ' + HEART_TOP, s, count=1, flags=re.S)
-        if '<!-- hearts:end -->' not in s:
-            s = s.replace('  </article>', '    ' + HEART_END + '\n  </article>', 1)
-        if '/assets/hearts.js' not in s:
-            s = s.replace('</head>', HEARTS_JS + '</head>', 1)
+        key = re.sub(r'[^A-Za-z0-9_.-]', '-', os.path.basename(path)[:-5])[:64]
+        s = re.sub(r'\s*<!-- hearts:(top|end) -->.*?</div>', '', s)  # rebuild them each time
+        s = re.sub(r'(<p class="by">.*?</p>)', lambda m: m.group(1) + f'\n    <!-- hearts:top --><div class="hearts">{heart_btn(key)}</div>', s, count=1, flags=re.S)
+        s = s.replace('  </article>', f'    <!-- hearts:end --><div class="hearts end">{heart_btn(key)}</div>\n  </article>', 1)
+    # The heart component on every blog page (posts and the Writings list).
+    if '/assets/hearts.css' not in s:
+        s = s.replace('</head>', '<link rel="stylesheet" href="/assets/hearts.css">\n</head>', 1)
+    if '/assets/hearts.js' not in s:
+        s = s.replace('</head>', '<script src="/assets/hearts.js" defer></script>\n</head>', 1)
     return s
 
 

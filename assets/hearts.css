@@ -1,0 +1,22 @@
+/* Hearts (assets/hearts.js): one reusable heart + count for posts and projects. Shared by every page.
+   Markup: <button type="button" class="heart" data-heart-key="KEY"><svg …/><span class="heart-n"></span></button>
+   Add class "sm" for the small one beside a post or project link. */
+.hearts{display:flex;align-items:center;gap:12px;margin:24px 0 0;font:500 14px Inter,system-ui,sans-serif;color:var(--mute,#6B6560)}
+.hearts.end{justify-content:center;margin:64px 0 0;padding-top:32px;border-top:2px dashed var(--line,#E2D6BD)}
+.heart{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 10px 8px 6px;margin-left:-6px;border:0;border-radius:999px;background:none;color:var(--mute,#6B6560);font:500 14px Inter,system-ui,sans-serif;cursor:pointer;transition:color .15s,background-color .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.heart:hover{color:var(--ink,#2B2B2B);background:var(--soft,#EFE7D6)}
+.heart:focus-visible{outline:2px dashed var(--blue,#2F6FDB);outline-offset:2px}
+.heart svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:fill .15s,stroke .15s,transform .12s}
+.heart:active svg{transform:scale(.9)}
+.heart:hover svg{stroke:#FF5A36}
+.hearts.end .heart{margin-left:0}
+.heart .heart-n,.more .heart .heart-n,dialog li .heart .heart-n{display:inline;min-width:1ch;margin:0;font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+/* On click: the heart fills red, pops, then the red fades back to the outline. */
+.heart.pop svg{animation:heartpop .35s ease,heartfade 1.4s ease-out}
+@keyframes heartpop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes heartfade{0%,25%{fill:#FF5A36;stroke:#FF5A36}100%{fill:rgba(255,90,54,0);stroke:currentColor}}
+/* Small heart beside a post or project link. */
+.heart.sm{min-height:32px;padding:4px 8px 4px 4px;margin:4px 0 -6px -4px;font-size:13px}
+.heart.sm svg{width:16px;height:16px}
+dialog li .heart.sm{margin-top:2px}
+@media (prefers-reduced-motion:reduce){.heart,.heart svg{transition:none!important}.heart.pop svg{animation:heartfade 1.4s ease-out!important}}
