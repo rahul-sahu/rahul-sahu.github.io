@@ -22,25 +22,20 @@
 .scene:has(.h-proj:is(:hover,:focus-visible,.on)) .g-proj, .scene:has(.h-work:is(:hover,:focus-visible,.on)) .g-code,.scene:has(.h-write:is(:hover,:focus-visible,.on)) .g-write,.scene:has(.h-chess:is(:hover,.on)) .g-chess,.scene:has(.h-dance:is(:hover,.on)) .g-dance{translate:0 -8px;filter:url(#wo)}
 .h-lived .lift:is(:hover,:focus-visible,.on) .stp{filter:drop-shadow(0 0 0 #FFFFFF) drop-shadow(0 .6cqw .5cqw rgba(61,49,41,.25))} .alt{opacity:0}
 /* Lanyards: one gentle, damped swing from the hook when you hover, then they settle (no endless jitter). */
-.badge{transform-box:fill-box;transform-origin:50% 0;will-change:rotate}
-@keyframes bsw{0%{rotate:0deg}18%{rotate:4deg}38%{rotate:-3deg}58%{rotate:1.8deg}78%{rotate:-.8deg}100%{rotate:0deg}}
+
 .lift{display:block;transition:transform .2s;text-decoration:none;color:inherit} .h-lived .lift:is(:hover,:focus-visible,.on){transform:translateY(-1.2cqw)} .h-lived .lift{cursor:pointer;outline-offset:3px}
 .stp{display:block;position:relative;background:#FFFFFF;border:.55cqw dotted #F6EEDF;padding:.6cqw;filter:drop-shadow(0 .25cqw 0 rgba(61,49,41,.25))}
 .stp img{display:block;width:100%;height:auto;border:1px solid rgba(61,49,41,.15);box-sizing:border-box}
 .stc{display:block;margin-top:.45cqw;text-align:center;font:800 clamp(6px,.85cqw,10px)/1 Inter,sans-serif;letter-spacing:.05em;color:#3D3129}
 .tape{position:absolute;top:-1cqw;left:28%;width:44%;height:1.6cqw;background:rgba(255,201,60,.75);transform:rotate(-4deg)}
-@keyframes tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes knight{0%,100%{transform:translate(0,0)}30%{transform:translate(0,-26px)}60%{transform:translate(12px,-26px)}85%{transform:translate(12px,-4px)}}
-.steam{animation:steam 2.6s ease-in-out infinite;opacity:0} @keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-10px)}}
+
 .spark{opacity:0;transition:opacity .2s} .scene:has(.h-dance:is(:hover,.on)) .spark{opacity:1}
-@keyframes shine{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.1) rotate(-5deg)}}
 .hint{position:absolute;left:30%;top:-3%;transform:translate(-50%,-100%);display:flex;align-items:flex-end;gap:4px;color:#3B6EA8;font:700 clamp(16px,2.6cqw,24px)/1 Caveat,cursive;white-space:nowrap;pointer-events:none;opacity:0;animation:hintIn .6s ease 3s forwards,bob 2.2s ease-in-out 3.6s infinite;text-shadow:0 0 4px #F6EEDF,0 0 8px #F6EEDF}
 .hint svg{width:1.6em;height:1.4em;fill:none;stroke:#3B6EA8;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .scene:has(.hit:is(:hover,.on)) .hint{opacity:0!important;transition:opacity .2s}
 @keyframes hintIn{from{opacity:0}to{opacity:1}} @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
 @media (prefers-reduced-motion:reduce){.desk *{animation:none!important;transition:none!important} .hint{opacity:1}}
-
 dialog{width:min(420px,calc(100% - 40px));max-height:80vh;overflow:auto;background:#FFFDF8;border:1px solid #E2D6BD;border-radius:14px;box-shadow:0 18px 50px rgba(61,49,41,.14);padding:18px 22px 10px;color:#3D3129}
 dialog::backdrop{background:rgba(246,238,223,.55);backdrop-filter:blur(2px)}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
@@ -56,20 +51,13 @@ dialog li span{display:block;margin-top:2px;font:400 13px/1.5 Inter,sans-serif;c
 dialog li a{flex:none;font:600 14px Inter,sans-serif;color:#3B6EA8}
 .tap-again{display:none;font-size:.75em;opacity:.75;margin-left:.35em}
 .hit.on .tap-again{display:inline}
-/* NYU pennant: lifts on hover like the other things. */
-.g-edu{transition:translate .2s ease,filter .2s ease}
-.scene:has(.h-edu:is(:hover,:focus-visible,.on)) .g-edu{translate:0 -6px;filter:url(#wo)}
-.g-edu .flag{transform-box:view-box;transform-origin:492px 40px}
-@keyframes flutter{0%{rotate:0deg}20%{rotate:-5deg}42%{rotate:3deg}64%{rotate:-1.6deg}84%{rotate:.6deg}100%{rotate:0deg}}
-
 /* City stamps taped to the wall. */
 .h-lived .stc{white-space:nowrap;font-size:clamp(4px,.85cqw,10px)}
 /* Storybook look: softer colours and a faint paper grain. */
 .scene>svg,.h-lived{filter:saturate(.72)}
 /* Thinner lines on the small things. */
-.g-chess .s,.g-dance .s,.g-write .s,.g-gh .s,.g-edu .s,.g-twine .s{stroke-width:1.9} .g-chess .thin,.g-dance .thin,.g-write .thin{stroke-width:1.3}
+.g-chess .s,.g-dance .s,.g-write .s,.g-gh .s{stroke-width:1.9} .g-chess .thin,.g-dance .thin,.g-write .thin{stroke-width:1.3}
 body{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .24 0 0 0 0 .19 0 0 0 0 .16 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-
 /* The NYU mug opens the Education card. */
 .g-mug{transition:translate .2s ease,filter .2s ease} .scene:has(.h-edu:is(:hover,:focus-visible,.on)) .g-mug{translate:0 -8px;filter:url(#wo)}
 /* "(tap again to open)" goes on its own small line under the label, so labels stay narrow. */
