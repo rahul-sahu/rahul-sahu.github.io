@@ -18,7 +18,8 @@
 .hit:hover .lab,.hit:focus-visible .lab,.hit.on .lab{opacity:1} .hit:hover,.hit:focus-visible,.hit.on{z-index:5}
 .g{transform-box:fill-box;transform-origin:50% 100%}
 .g-proj,.g-work,.g-gh,.g-write,.g-code,.g-chess,.g-dance{transition:translate .2s ease,filter .2s ease}
-.scene:has(.h-proj:is(:hover,:focus-visible,.on)) .g-proj,.scene:has(.h-work:is(:hover,:focus-visible,.on)) .g-work,.scene:has(.h-work:is(:hover,:focus-visible,.on)) .g-gh{translate:0 -8px;filter:url(#wo)} .scene:has(.h-work:is(:hover,:focus-visible,.on)) .g-code,.scene:has(.h-write:is(:hover,:focus-visible,.on)) .g-write,.scene:has(.h-code:is(:hover,:focus-visible,.on)) .g-gh,.scene:has(.h-chess:is(:hover,.on)) .g-chess,.scene:has(.h-dance:is(:hover,.on)) .g-dance{translate:0 -8px;filter:url(#wo)}
+.scene:has(.h-work:is(:hover,:focus-visible,.on)) .g-work,.scene:has(.h-work:is(:hover,:focus-visible,.on)) .g-gh,.scene:has(.h-code:is(:hover,:focus-visible,.on)) .g-gh{translate:0 -8px}
+.scene:has(.h-proj:is(:hover,:focus-visible,.on)) .g-proj, .scene:has(.h-work:is(:hover,:focus-visible,.on)) .g-code,.scene:has(.h-write:is(:hover,:focus-visible,.on)) .g-write,.scene:has(.h-chess:is(:hover,.on)) .g-chess,.scene:has(.h-dance:is(:hover,.on)) .g-dance{translate:0 -8px;filter:url(#wo)}
 .h-lived .lift:is(:hover,:focus-visible,.on) .stp{filter:drop-shadow(0 0 0 #FFFFFF) drop-shadow(0 .6cqw .5cqw rgba(61,49,41,.25))} .alt{opacity:0}
 /* Lanyards: one gentle, damped swing from the hook when you hover, then they settle (no endless jitter). */
 .badge{transform-box:fill-box;transform-origin:50% 0;will-change:rotate}
