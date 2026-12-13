@@ -58,3 +58,9 @@ dialog li span{display:block;margin-top:4px;font:400 14px/1.5 Inter,sans-serif;c
 dialog li a{flex:none;font:600 14px Inter,sans-serif;color:#2F6FDB}
 .tap-again{display:none;font-size:.75em;opacity:.75;margin-left:.35em}
 .hit.on .tap-again{display:inline}
+/* NYU pennant on the wall: lifts like the other things, and flutters once from the pole. */
+.g-edu{transition:translate .2s ease,filter .2s ease}
+.scene:has(.h-edu:is(:hover,:focus-visible,.on)) .g-edu{translate:0 -6px;filter:url(#wo)}
+.g-edu .flag{transform-box:view-box;transform-origin:602px 170px}
+.scene:has(.h-edu:is(:hover,:focus-visible,.on)) .g-edu .flag{animation:flutter 1.5s cubic-bezier(.37,0,.63,1) both}
+@keyframes flutter{0%{rotate:0deg}20%{rotate:-5deg}42%{rotate:3deg}64%{rotate:-1.6deg}84%{rotate:.6deg}100%{rotate:0deg}}
