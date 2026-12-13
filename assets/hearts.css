@@ -4,8 +4,8 @@
 .hearts{display:flex;align-items:center;gap:12px;margin:24px 0 0;font:500 14px Inter,system-ui,sans-serif;color:var(--mute,#6B6560)}
 .hearts.end{justify-content:center;margin:64px 0 0;padding-top:32px;border-top:2px dashed var(--line,#E2D6BD)}
 .heart{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 10px 8px 6px;margin-left:-6px;border:0;border-radius:999px;background:none;color:var(--mute,#6B6560);font:500 14px Inter,system-ui,sans-serif;cursor:pointer;transition:color .15s,background-color .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.heart:hover{color:var(--ink,#2B2B2B);background:var(--soft,#EFE7D6)}
-.heart:focus-visible{outline:2px dashed var(--blue,#2F6FDB);outline-offset:2px}
+.heart:hover{color:var(--ink,#3D3129);background:var(--soft,#EFE7D6)}
+.heart:focus-visible{outline:2px dashed var(--blue,#3B6EA8);outline-offset:2px}
 .heart svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:fill .15s,stroke .15s,transform .12s}
 .heart:active svg{transform:scale(.9)}
 .heart:hover svg{stroke:#FF5A36}

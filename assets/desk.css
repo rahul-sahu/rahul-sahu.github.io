@@ -1,32 +1,32 @@
 /* The illustrated desk: shared by the home page and the blog. Markup lives in
    tools/desk.html; run tools/build_desk.py after changing it. */
 .desk,.desk *,.desk dialog{box-sizing:border-box}
-.desk-band{background:#F7F3EA;border-top:2px dashed #E2D6BD}
+.desk-band{background:#F6EEDF;border-top:2px dashed #E2D6BD}
 .desk-wrap{width:min(820px,100%);margin:0 auto;padding:96px 16px 24px}
 .desk-wrap .desk-note{position:relative;z-index:6;margin:8px 0 0;text-align:center;font:400 15px/1.6 Inter,sans-serif;color:#6B6560}
 .desk-wrap .desk-note a{color:inherit}
 /* On blog pages the desk is the footer. */
 .desk-foot .desk-wrap{padding-bottom:28px}
 .desk-foot .copy{margin:14px 0 0;text-align:center;font:400 13px/1.6 Inter,sans-serif;color:#8A847D}
-.s{stroke:#2B2B2B;stroke-width:3;stroke-linejoin:round;stroke-linecap:round} .thin{stroke:#2B2B2B;stroke-width:2;stroke-linecap:round}
+.s{stroke:#3D3129;stroke-width:3;stroke-linejoin:round;stroke-linecap:round} .thin{stroke:#3D3129;stroke-width:2;stroke-linecap:round}
 .scene{position:relative;aspect-ratio:1000/470;container-type:inline-size}
 .hit{position:absolute;display:block;background:none;border:0;padding:0;margin:0;cursor:pointer;font:inherit;color:inherit;text-decoration:none;outline:none}
-.hit:focus-visible{outline:3px dashed #2F6FDB;outline-offset:4px;border-radius:10px}
-.lab{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-16px);display:flex;align-items:flex-end;gap:2px;color:#2F6FDB;font:700 clamp(14px,2.3cqw,22px)/1 Caveat,cursive;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
-.lab svg{width:1.7em;height:1.3em;fill:none;stroke:#2F6FDB;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.lab{text-shadow:0 0 3px #F7F3EA,0 0 6px #F7F3EA,0 0 10px #F7F3EA;z-index:10} .lab.below{top:100%;bottom:auto;left:50%;transform:none;align-items:flex-start;padding-top:1.6cqw}
+.hit:focus-visible{outline:3px dashed #3B6EA8;outline-offset:4px;border-radius:10px}
+.lab{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-16px);display:flex;align-items:flex-end;gap:2px;color:#3B6EA8;font:700 clamp(14px,2.3cqw,22px)/1 Caveat,cursive;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
+.lab svg{width:1.7em;height:1.3em;fill:none;stroke:#3B6EA8;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.lab{text-shadow:0 0 3px #F6EEDF,0 0 6px #F6EEDF,0 0 10px #F6EEDF;z-index:10} .lab.below{top:100%;bottom:auto;left:50%;transform:none;align-items:flex-start;padding-top:1.6cqw}
 .hit:hover .lab,.hit:focus-visible .lab,.hit.on .lab{opacity:1} .hit:hover,.hit:focus-visible,.hit.on{z-index:5}
 .g{transform-box:fill-box;transform-origin:50% 100%}
 .g-proj,.g-work,.g-gh,.g-write,.g-code,.g-chess,.g-dance{transition:translate .2s ease,filter .2s ease}
 .scene:has(.h-proj:is(:hover,:focus-visible,.on)) .g-proj,.scene:has(.h-work:is(:hover,:focus-visible,.on)) .g-work,.scene:has(.h-work:is(:hover,:focus-visible,.on)) .g-gh{translate:0 -8px;filter:url(#wo)} .scene:has(.h-work:is(:hover,:focus-visible,.on)) .g-code,.scene:has(.h-write:is(:hover,:focus-visible,.on)) .g-write,.scene:has(.h-code:is(:hover,:focus-visible,.on)) .g-gh,.scene:has(.h-chess:is(:hover,.on)) .g-chess,.scene:has(.h-dance:is(:hover,.on)) .g-dance{translate:0 -8px;filter:url(#wo)}
-.h-lived .lift:is(:hover,:focus-visible,.on) .stp{filter:drop-shadow(0 0 0 #FFFFFF) drop-shadow(0 .6cqw .5cqw rgba(43,43,43,.25))} .alt{opacity:0}
+.h-lived .lift:is(:hover,:focus-visible,.on) .stp{filter:drop-shadow(0 0 0 #FFFFFF) drop-shadow(0 .6cqw .5cqw rgba(61,49,41,.25))} .alt{opacity:0}
 /* Lanyards: one gentle, damped swing from the hook when you hover, then they settle (no endless jitter). */
 .badge{transform-box:fill-box;transform-origin:50% 0;will-change:rotate}
 @keyframes bsw{0%{rotate:0deg}18%{rotate:4deg}38%{rotate:-3deg}58%{rotate:1.8deg}78%{rotate:-.8deg}100%{rotate:0deg}}
 .lift{display:block;transition:transform .2s;text-decoration:none;color:inherit} .h-lived .lift:is(:hover,:focus-visible,.on){transform:translateY(-1.2cqw)} .h-lived .lift{cursor:pointer;outline-offset:3px}
-.stp{display:block;position:relative;background:#FFFFFF;border:.55cqw dotted #F7F3EA;padding:.6cqw;filter:drop-shadow(0 .25cqw 0 rgba(43,43,43,.25))}
-.stp img{display:block;width:100%;height:auto;border:1px solid rgba(43,43,43,.15);box-sizing:border-box}
-.stc{display:block;margin-top:.45cqw;text-align:center;font:800 clamp(6px,.85cqw,10px)/1 Inter,sans-serif;letter-spacing:.05em;color:#2B2B2B}
+.stp{display:block;position:relative;background:#FFFFFF;border:.55cqw dotted #F6EEDF;padding:.6cqw;filter:drop-shadow(0 .25cqw 0 rgba(61,49,41,.25))}
+.stp img{display:block;width:100%;height:auto;border:1px solid rgba(61,49,41,.15);box-sizing:border-box}
+.stc{display:block;margin-top:.45cqw;text-align:center;font:800 clamp(6px,.85cqw,10px)/1 Inter,sans-serif;letter-spacing:.05em;color:#3D3129}
 .tape{position:absolute;top:-1cqw;left:28%;width:44%;height:1.6cqw;background:rgba(255,201,60,.75);transform:rotate(-4deg)}
 @keyframes tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -34,25 +34,25 @@
 .steam{animation:steam 2.6s ease-in-out infinite;opacity:0} @keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-10px)}}
 .spark{opacity:0;transition:opacity .2s} .scene:has(.h-dance:is(:hover,.on)) .spark{opacity:1}
 @keyframes shine{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.1) rotate(-5deg)}}
-.hint{position:absolute;left:30%;top:-3%;transform:translate(-50%,-100%);display:flex;align-items:flex-end;gap:4px;color:#2F6FDB;font:700 clamp(16px,2.6cqw,24px)/1 Caveat,cursive;white-space:nowrap;pointer-events:none;opacity:0;animation:hintIn .6s ease 3s forwards,bob 2.2s ease-in-out 3.6s infinite;text-shadow:0 0 4px #F7F3EA,0 0 8px #F7F3EA}
-.hint svg{width:1.6em;height:1.4em;fill:none;stroke:#2F6FDB;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.hint{position:absolute;left:30%;top:-3%;transform:translate(-50%,-100%);display:flex;align-items:flex-end;gap:4px;color:#3B6EA8;font:700 clamp(16px,2.6cqw,24px)/1 Caveat,cursive;white-space:nowrap;pointer-events:none;opacity:0;animation:hintIn .6s ease 3s forwards,bob 2.2s ease-in-out 3.6s infinite;text-shadow:0 0 4px #F6EEDF,0 0 8px #F6EEDF}
+.hint svg{width:1.6em;height:1.4em;fill:none;stroke:#3B6EA8;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .scene:has(.hit:is(:hover,.on)) .hint{opacity:0!important;transition:opacity .2s}
 @keyframes hintIn{from{opacity:0}to{opacity:1}} @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
 @media (prefers-reduced-motion:reduce){.desk *{animation:none!important;transition:none!important} .hint{opacity:1}}
 
-dialog{width:min(540px,calc(100% - 48px));max-height:80vh;overflow:auto;background:#FFFFFF;border:3px solid #2B2B2B;border-radius:18px;box-shadow:6px 6px 0 #2B2B2B;padding:20px 24px 16px;color:#2B2B2B}
+dialog{width:min(540px,calc(100% - 48px));max-height:80vh;overflow:auto;background:#FFFFFF;border:3px solid #3D3129;border-radius:18px;box-shadow:6px 6px 0 #3D3129;padding:20px 24px 16px;color:#3D3129}
 dialog::backdrop{background:rgba(247,243,234,.8)}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
-.dh h2{margin:0;font:500 25px/1.25 "Source Serif 4",Georgia,serif;color:#2B2B2B;letter-spacing:-.01em}
-.x{width:44px;height:44px;flex:none;border:2px solid #2B2B2B;border-radius:999px;background:#F7F3EA;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.x svg{fill:none;stroke:#2B2B2B;stroke-width:2.5;stroke-linecap:round}
+.dh h2{margin:0;font:500 25px/1.25 Fraunces,Georgia,serif;color:#3D3129;letter-spacing:-.01em}
+.x{width:44px;height:44px;flex:none;border:2px solid #3D3129;border-radius:999px;background:#F6EEDF;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.x svg{fill:none;stroke:#3D3129;stroke-width:2.5;stroke-linecap:round}
 .intro{margin:0 0 12px;font:400 15px/1.6 Inter,sans-serif;color:#4A4A4A}
 dialog ul{list-style:none;margin:0;padding:0}
 dialog li{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:2px dashed #E2D6BD}
 dialog li div{flex:1;min-width:0}
-dialog li strong{display:block;font:500 19px/1.4 "Source Serif 4",Georgia,serif}
+dialog li strong{display:block;font:500 19px/1.4 Fraunces,Georgia,serif}
 dialog li span{display:block;margin-top:4px;font:400 14px/1.5 Inter,sans-serif;color:#6B6560}
-dialog li a{flex:none;font:600 14px Inter,sans-serif;color:#2F6FDB}
+dialog li a{flex:none;font:600 14px Inter,sans-serif;color:#3B6EA8}
 .tap-again{display:none;font-size:.75em;opacity:.75;margin-left:.35em}
 .hit.on .tap-again{display:inline}
 /* NYU pennant: lifts on hover like the other things. */
@@ -62,5 +62,8 @@ dialog li a{flex:none;font:600 14px Inter,sans-serif;color:#2F6FDB}
 @keyframes flutter{0%{rotate:0deg}20%{rotate:-5deg}42%{rotate:3deg}64%{rotate:-1.6deg}84%{rotate:.6deg}100%{rotate:0deg}}
 
 /* City stamps clipped to a twine that ends at the NYU pennant. */
-.h-lived .tape{left:42%;width:16%;height:2.4cqw;top:-1.7cqw;background:#D9A86C;border:.18cqw solid #2B2B2B;border-radius:.3cqw;transform:none}
+.h-lived .tape{left:42%;width:16%;height:2.4cqw;top:-1.7cqw;background:#D9A86C;border:.18cqw solid #3D3129;border-radius:.3cqw;transform:none}
 .h-lived .stc{white-space:nowrap;font-size:clamp(4px,.85cqw,10px)}
+/* Storybook look: softer colours and a faint paper grain. */
+.scene>svg,.h-lived{filter:saturate(.82)}
+body{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .24 0 0 0 0 .19 0 0 0 0 .16 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}

@@ -1,8 +1,8 @@
 
-/* Matches the home page: cream paper, warm ink, "Source Serif 4" for reading, Caveat for the handwritten touches, Inter for labels. */
-:root{color-scheme:light;--bg:#F7F3EA;--ink:#2B2B2B;--mute:#6B6560;--line:#E2D6BD;--soft:#EFE7D6;--blue:#2F6FDB}
+/* Matches the home page: cream paper, warm ink, Fraunces for reading, Caveat for the handwritten touches, Inter for labels. */
+:root{color-scheme:light;--bg:#F6EEDF;--ink:#3D3129;--mute:#6B6560;--line:#E2D6BD;--soft:#EFE7D6;--blue:#3B6EA8}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:19px/1.7 "Source Serif 4",Georgia,serif;overflow-x:clip;margin:0;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:19px/1.7 Fraunces,Georgia,serif;overflow-x:clip;margin:0;-webkit-font-smoothing:antialiased}
 .band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .col{max-width:680px;margin:0 auto}
 .sans{font-family:Inter,system-ui,sans-serif}
@@ -13,7 +13,7 @@ h4{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:15px;margin:
 p{margin:0 0 20px}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--blue)}
-.hand{font-family:"Source Serif 4",Georgia,serif;font-weight:500;color:var(--ink);font-size:clamp(34px,5vw,52px);letter-spacing:-.015em;line-height:1.12}
+.hand{font-family:Fraunces,Georgia,serif;font-weight:500;color:var(--ink);font-size:clamp(34px,5vw,52px);letter-spacing:-.015em;line-height:1.12}
 .by{font:500 15px Inter,system-ui,sans-serif;color:var(--mute);margin:20px 0 0}
 .toc{font:15px/1.6 Inter,system-ui,sans-serif;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:40px 0 44px;padding:18px 0}
 .toc span{display:block;color:var(--mute);font-weight:500;margin-bottom:6px}
@@ -46,7 +46,7 @@ summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .body p,.body li{font-size:18px;line-height:1.7}
 .body ul{padding-left:20px;margin:0 0 20px}
 .body li{margin-bottom:8px}
-.cav{font:italic 16px/1.6 "Source Serif 4",Georgia,serif;color:var(--mute);border-left:2px solid var(--line);padding-left:16px;margin:8px 0 16px}
+.cav{font:italic 16px/1.6 Fraunces,Georgia,serif;color:var(--mute);border-left:2px solid var(--line);padding-left:16px;margin:8px 0 16px}
 .cav b{font-style:normal;font-weight:600;color:var(--ink)}
 .src{font:13px Inter,system-ui,sans-serif;color:var(--mute)}
 .scroll{overflow-x:auto;margin:4px 0 20px}
