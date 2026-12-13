@@ -2,7 +2,7 @@
 (function () {
   if (!window.matchMedia || !matchMedia('(hover: none)').matches) return;
   var hint = document.querySelector('.hint');
-  if (hint && hint.firstChild) hint.firstChild.nodeValue = 'psst… tap things on my desk';
+  if (hint) Array.prototype.forEach.call(hint.childNodes, function (n) { if (n.nodeType === 3 && n.nodeValue.trim()) n.nodeValue = 'psst… tap things on my desk'; });
   var current = null;
   function clear() {
     document.querySelectorAll('.on').forEach(function (n) { n.classList.remove('on'); });
