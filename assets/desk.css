@@ -75,3 +75,12 @@ body{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org
 /* "(tap again to open)" goes on its own small line under the label, so labels stay narrow. */
 .tap-again{position:absolute;bottom:100%;left:0;margin:0 0 1px;white-space:nowrap} .lab.below .tap-again{bottom:auto;top:100%;margin:1px 0 0} .lab.tap-inline .tap-again{position:static;margin:0 0 0 .3em}
 @container (max-width:560px){.lab{font-size:13px} .tap-again{font-size:10px}}
+/* Things on the desk: their labels sit just under the desk, with the arrow pointing up at the item. */
+.hit:is(.h-chess,.h-write,.h-work,.h-edu,.h-dance)>.lab{top:100%!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-.3em)!important;margin-top:3.6cqw;align-items:flex-end}
+/* Arrow tip sits under the item; the text starts at the arrow's tail. */
+.hit:is(.h-chess,.h-write,.h-work)>.lab svg{order:-1;transform:scale(-1,-1)!important}
+.hit:is(.h-edu,.h-dance)>.lab{left:auto!important;right:50%!important;transform:translateX(.3em)!important}
+.hit:is(.h-edu,.h-dance)>.lab svg{transform:scaleY(-1)!important}
+/* GitHub label: arrow curls up and inward, onto the sticker. */
+.h-code>.lab{left:50%!important;transform:translateX(-.3em)!important;align-items:flex-end}
+.hit:is(.h-work,.h-edu)>.lab .tap-again{bottom:auto;top:100%;margin:1px 0 0}
