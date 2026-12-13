@@ -63,12 +63,14 @@ html{scroll-behavior:smooth} body{overflow-x:clip}
 <link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin>
 <link rel="stylesheet" href="/assets/hearts.css">
 <script src="/assets/hearts.js" defer></script>
+<link rel="stylesheet" href="/assets/chess.css">
+<script src="/assets/chess.js" defer></script>
 </head>
 <body>
 <main class="page" style="position: relative; height: 100vh; height: 100dvh; overflow: hidden; box-sizing: border-box; padding: 76px 24px 10vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #F7F3EA; color: #2B2B2B; font-family: 'Source Serif 4', Georgia, serif">
 
 
-<p style="position: absolute; top: 22px; left: 28px; margin: 0; font-family: Caveat, cursive; font-weight: 700; font-size: 40px; line-height: 1; color: #2B2B2B; transform: rotate(-4deg)">Rahul Sahu</p>
+<p data-cz-away style="position: absolute; top: 22px; left: 28px; margin: 0; font-family: Caveat, cursive; font-weight: 700; font-size: 40px; line-height: 1; color: #2B2B2B; transform: rotate(-4deg)">Rahul Sahu</p>
 
 <div style="width: min(820px, 100%, calc((100dvh - 330px) * 1.92)); flex: none">
 
@@ -180,7 +182,7 @@ html{scroll-behavior:smooth} body{overflow-x:clip}
 <g class="g g-chess">
 <ellipse cx="726" cy="344" rx="64" ry="4" fill="rgba(43,43,43,.14)"></ellipse>
 <polygon class="s" points="668,336 784,336 784,343 668,343" fill="#8B5E34"></polygon>
-<polygon class="s" points="680,316 772,316 784,336 668,336" fill="#F5EBD7"></polygon>
+<polygon class="s cz-desk-board" points="680,316 772,316 784,336 668,336" fill="#F5EBD7"></polygon>
 <polygon points="680.0,316.0 691.5,316.0 688.5,322.7 676.0,322.7" fill="#3A332D"></polygon>
 <polygon points="703.0,316.0 714.5,316.0 713.5,322.7 701.0,322.7" fill="#3A332D"></polygon>
 <polygon points="726.0,316.0 737.5,316.0 738.5,322.7 726.0,322.7" fill="#3A332D"></polygon>
@@ -239,7 +241,7 @@ html{scroll-behavior:smooth} body{overflow-x:clip}
 <span class="lab below" style="left: 40%; margin-top: 4.6cqw"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M34 26 C 18 26, 8 20, 6 6"></path><path d="M2 11 L6 5 L11 9"></path></svg>Where I've worked<span class="tap-again">(tap again to open)</span></span>
 </a>
 
-<a href="/blog/" class="hit h-write" aria-label="Things I write: my blog" style="left: 34.5%; top: 46%; width: 10%; height: 20%">
+<a href="#writings" class="hit h-write" aria-label="Things I write: my blog" style="left: 34.5%; top: 46%; width: 10%; height: 20%">
 <span class="lab below" style="left: auto; right: 45%; margin-top: 3.9cqw">Things I write<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M6 26 C 22 26, 32 20, 34 6"></path><path d="M29 10 L34 5 L38 11"></path></svg><span class="tap-again">(tap again to open)</span></span>
 </a>
 
@@ -247,9 +249,9 @@ html{scroll-behavior:smooth} body{overflow-x:clip}
 <span class="lab below" style="left: 50%; transform: translateX(-50%); margin-top: 2.4cqw"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M34 26 C 18 26, 8 20, 6 6"></path><path d="M2 11 L6 5 L11 9"></path></svg>I like to build (GitHub)<span class="tap-again">(tap again to open)</span></span>
 </a>
 
-<span class="hit h-chess" style="left: 66.5%; top: 50%; width: 12%; height: 16%">
-<span class="lab below" style="left: 45%; margin-top: 3.6cqw"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M34 26 C 18 26, 8 20, 6 6"></path><path d="M2 11 L6 5 L11 9"></path></svg>Chess player</span>
-</span>
+<button type="button" class="hit h-chess" aria-label="Chess player: try a chess puzzle" aria-haspopup="dialog" style="left: 66.5%; top: 50%; width: 12%; height: 16%">
+<span class="lab below" style="left: auto; right: 20%; margin-top: 3.6cqw">Chess player (try a puzzle!)<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M6 26 C 22 26, 32 20, 34 6"></path><path d="M29 10 L34 5 L38 11"></path></svg><span class="tap-again">(tap again to open)</span></span>
+</button>
 
 <span class="hit h-dance" style="left: 78%; top: 46%; width: 10%; height: 19%">
 <span class="lab below" style="left: auto; right: 30%; margin-top: 4cqw">Competitive bachata dancer<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M6 26 C 22 26, 32 20, 34 6"></path><path d="M29 10 L34 5 L38 11"></path></svg></span>
@@ -267,12 +269,12 @@ html{scroll-behavior:smooth} body{overflow-x:clip}
 </dialog>
 </div>
 <!-- desk:end -->
-<p class="bio" style="margin: 0 auto; max-width: 560px; text-align: center; font-size: 18px; line-height: 1.8; color: #4A4A4A">I'm Rahul, a product growth manager and a former software engineer. I like to <a href="https://github.com/rahul-sahu" target="_blank" rel="noopener">build</a> and <a href="blog/">write about tech</a>.</p>
+<p class="bio" data-cz-away style="margin: 0 auto; max-width: 560px; text-align: center; font-size: 18px; line-height: 1.8; color: #4A4A4A">I'm Rahul, a product growth manager and a former software engineer. I like to <a href="#more">build</a> and <a href="#writings">write about tech</a>.</p>
 
 
 
 </div>
-<a class="more-cue" href="#more" aria-label="See my projects and writings">more below<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+<a class="more-cue" data-cz-away href="#more" aria-label="See my projects and writings">more below<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 </main>
 
 <section class="more" id="more" aria-label="Projects and writings">
@@ -288,7 +290,7 @@ html{scroll-behavior:smooth} body{overflow-x:clip}
 </ul>
 <a class="all" href="https://github.com/rahul-sahu" target="_blank" rel="noopener">More on GitHub →</a>
 </div>
-<div class="writ">
+<div class="writ" id="writings" style="scroll-margin-top:32px">
 <h2>Writings</h2>
 <p class="sub">On developer marketing, AI tools and building products.</p>
 <ul>

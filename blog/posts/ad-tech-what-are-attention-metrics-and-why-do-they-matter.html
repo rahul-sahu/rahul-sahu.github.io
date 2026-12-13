@@ -33,6 +33,8 @@
 <link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin>
 <link rel="stylesheet" href="/assets/hearts.css">
 <script src="/assets/hearts.js" defer></script>
+<link rel="stylesheet" href="/assets/chess.css">
+<script src="/assets/chess.js" defer></script>
 </head>
 <body>
 <header class="site band" style="padding-block:20px"><div class="col"><a class="name" href="/">Rahul Sahu</a><nav><a href="/blog/" aria-current="page">Writings</a><a href="/">About</a></nav></div></header>
@@ -172,7 +174,7 @@
 <g class="g g-chess">
 <ellipse cx="726" cy="344" rx="64" ry="4" fill="rgba(43,43,43,.14)"></ellipse>
 <polygon class="s" points="668,336 784,336 784,343 668,343" fill="#8B5E34"></polygon>
-<polygon class="s" points="680,316 772,316 784,336 668,336" fill="#F5EBD7"></polygon>
+<polygon class="s cz-desk-board" points="680,316 772,316 784,336 668,336" fill="#F5EBD7"></polygon>
 <polygon points="680.0,316.0 691.5,316.0 688.5,322.7 676.0,322.7" fill="#3A332D"></polygon>
 <polygon points="703.0,316.0 714.5,316.0 713.5,322.7 701.0,322.7" fill="#3A332D"></polygon>
 <polygon points="726.0,316.0 737.5,316.0 738.5,322.7 726.0,322.7" fill="#3A332D"></polygon>
@@ -239,9 +241,9 @@
 <span class="lab below" style="left: 50%; transform: translateX(-50%); margin-top: 2.4cqw"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M34 26 C 18 26, 8 20, 6 6"></path><path d="M2 11 L6 5 L11 9"></path></svg>I like to build (GitHub)<span class="tap-again">(tap again to open)</span></span>
 </a>
 
-<span class="hit h-chess" style="left: 66.5%; top: 50%; width: 12%; height: 16%">
-<span class="lab below" style="left: 45%; margin-top: 3.6cqw"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M34 26 C 18 26, 8 20, 6 6"></path><path d="M2 11 L6 5 L11 9"></path></svg>Chess player</span>
-</span>
+<button type="button" class="hit h-chess" aria-label="Chess player: try a chess puzzle" aria-haspopup="dialog" style="left: 66.5%; top: 50%; width: 12%; height: 16%">
+<span class="lab below" style="left: auto; right: 20%; margin-top: 3.6cqw">Chess player (try a puzzle!)<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M6 26 C 22 26, 32 20, 34 6"></path><path d="M29 10 L34 5 L38 11"></path></svg><span class="tap-again">(tap again to open)</span></span>
+</button>
 
 <span class="hit h-dance" style="left: 78%; top: 46%; width: 10%; height: 19%">
 <span class="lab below" style="left: auto; right: 30%; margin-top: 4cqw">Competitive bachata dancer<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M6 26 C 22 26, 32 20, 34 6"></path><path d="M29 10 L34 5 L38 11"></path></svg></span>

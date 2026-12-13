@@ -76,7 +76,13 @@ def build():
             s = s.replace('</head>', LINKS + '</head>', 1)
         elif '/assets/desk.js' not in s:
             s = s.replace('</body>', '<script src="/assets/desk.js" defer></script>\n</body>', 1)
-        s = re.sub(r'(<!-- desk:start -->\n)(.*?)(<!-- desk:end -->)', lambda m: m.group(1) + desk + m.group(3), s, flags=re.S)
+        page_desk = desk
+        if p == 'index.html':  # on the home page the notebook scrolls down to the Writings list
+            page_desk = desk.replace('<a href="/blog/" class="hit h-write"', '<a href="#writings" class="hit h-write"')
+        s = re.sub(r'(<!-- desk:start -->\n)(.*?)(<!-- desk:end -->)', lambda m: m.group(1) + page_desk + m.group(3), s, flags=re.S)
+        # The chess puzzle that flips up from the desk's chessboard (assets/chess.js).
+        if '/assets/chess.css' not in s:
+            s = s.replace('</head>', '<link rel="stylesheet" href="/assets/chess.css">\n<script src="/assets/chess.js" defer></script>\n</head>', 1)
         open(path, 'w', encoding='utf-8').write(s)
     print(f'desk copied into {len(pages)} pages')
 
