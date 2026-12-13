@@ -79,6 +79,7 @@ def build():
         page_desk = desk
         if p == 'index.html':  # on the home page the notebook scrolls down to the Writings list
             page_desk = desk.replace('<a href="/blog/" class="hit h-write"', '<a href="#writings" class="hit h-write"')
+            page_desk = page_desk.replace('<a href="/#more" class="hit h-proj"', '<a href="#more" class="hit h-proj"')
         s = re.sub(r'(<!-- desk:start -->\n)(.*?)(<!-- desk:end -->)', lambda m: m.group(1) + page_desk + m.group(3), s, flags=re.S)
         # The chess puzzle that flips up from the desk's chessboard (assets/chess.js).
         if '/assets/chess.css' not in s:
