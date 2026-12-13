@@ -9,7 +9,7 @@
 .desk-foot .desk-wrap{padding-bottom:28px}
 .desk-foot .copy{margin:14px 0 0;text-align:center;font:400 13px/1.6 Inter,sans-serif;color:#8A847D}
 .s{stroke:#2B2B2B;stroke-width:3;stroke-linejoin:round;stroke-linecap:round} .thin{stroke:#2B2B2B;stroke-width:2;stroke-linecap:round}
-.scene{position:relative;aspect-ratio:1000/520;container-type:inline-size}
+.scene{position:relative;aspect-ratio:1000/470;container-type:inline-size}
 .hit{position:absolute;display:block;background:none;border:0;padding:0;margin:0;cursor:pointer;font:inherit;color:inherit;text-decoration:none;outline:none}
 .hit:focus-visible{outline:3px dashed #2F6FDB;outline-offset:4px;border-radius:10px}
 .lab{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-16px);display:flex;align-items:flex-end;gap:2px;color:#2F6FDB;font:700 clamp(14px,2.3cqw,22px)/1 Caveat,cursive;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
@@ -17,15 +17,12 @@
 .lab{text-shadow:0 0 3px #F7F3EA,0 0 6px #F7F3EA,0 0 10px #F7F3EA;z-index:10} .lab.below{top:100%;bottom:auto;left:50%;transform:none;align-items:flex-start;padding-top:1.6cqw}
 .hit:hover .lab,.hit:focus-visible .lab,.hit.on .lab{opacity:1} .hit:hover,.hit:focus-visible,.hit.on{z-index:5}
 .g{transform-box:fill-box;transform-origin:50% 100%}
-.g-proj,.g-work,.g-write,.g-code,.g-chess,.g-dance{transition:translate .2s ease,filter .2s ease}
-.scene:has(.h-proj:is(:hover,:focus-visible,.on)) .g-proj,.scene:has(.h-work:is(:hover,:focus-visible,.on)) .g-work,.scene:has(.h-write:is(:hover,:focus-visible,.on)) .g-write,.scene:has(.h-code:is(:hover,:focus-visible,.on)) .g-code,.scene:has(.h-chess:is(:hover,.on)) .g-chess,.scene:has(.h-dance:is(:hover,.on)) .g-dance{translate:0 -8px;filter:url(#wo)}
+.g-proj,.g-work,.g-gh,.g-write,.g-code,.g-chess,.g-dance{transition:translate .2s ease,filter .2s ease}
+.scene:has(.h-proj:is(:hover,:focus-visible,.on)) .g-proj,.scene:has(.h-work:is(:hover,:focus-visible,.on)) .g-work,.scene:has(.h-work:is(:hover,:focus-visible,.on)) .g-gh{translate:0 -8px;filter:url(#wo)} .scene:has(.h-work:is(:hover,:focus-visible,.on)) .g-code,.scene:has(.h-write:is(:hover,:focus-visible,.on)) .g-write,.scene:has(.h-code:is(:hover,:focus-visible,.on)) .g-gh,.scene:has(.h-chess:is(:hover,.on)) .g-chess,.scene:has(.h-dance:is(:hover,.on)) .g-dance{translate:0 -8px;filter:url(#wo)}
 .h-lived .lift:is(:hover,:focus-visible,.on) .stp{filter:drop-shadow(0 0 0 #FFFFFF) drop-shadow(0 .6cqw .5cqw rgba(43,43,43,.25))} .alt{opacity:0}
-.scene:has(.h-proj:is(:hover,:focus-visible,.on)) .g-proj{animation:tilt .7s ease-in-out infinite}
 /* Lanyards: one gentle, damped swing from the hook when you hover, then they settle (no endless jitter). */
-.badge{transform-box:fill-box;transform-origin:50% 0;will-change:rotate} .scene:has(.h-work:is(:hover,:focus-visible,.on)) .badge{animation:bsw 1.8s cubic-bezier(.37,0,.63,1) both}
+.badge{transform-box:fill-box;transform-origin:50% 0;will-change:rotate}
 @keyframes bsw{0%{rotate:0deg}18%{rotate:4deg}38%{rotate:-3deg}58%{rotate:1.8deg}78%{rotate:-.8deg}100%{rotate:0deg}}
-.scene:has(.h-write:is(:hover,:focus-visible,.on)) .g-write{animation:tilt .5s ease-in-out infinite}
-.scene:has(.h-chess:is(:hover,.on)) .knight{animation:knight 1.3s ease-in-out infinite} .scene:has(.h-dance:is(:hover,.on)) .g-dance{animation:shine .7s ease-in-out infinite}
 .lift{display:block;transition:transform .2s;text-decoration:none;color:inherit} .h-lived .lift:is(:hover,:focus-visible,.on){transform:translateY(-1.2cqw)} .h-lived .lift{cursor:pointer;outline-offset:3px}
 .stp{display:block;position:relative;background:#FFFFFF;border:.55cqw dotted #F7F3EA;padding:.6cqw;filter:drop-shadow(0 .25cqw 0 rgba(43,43,43,.25))}
 .stp img{display:block;width:100%;height:auto;border:1px solid rgba(43,43,43,.15);box-sizing:border-box}
@@ -58,9 +55,12 @@ dialog li span{display:block;margin-top:4px;font:400 14px/1.5 Inter,sans-serif;c
 dialog li a{flex:none;font:600 14px Inter,sans-serif;color:#2F6FDB}
 .tap-again{display:none;font-size:.75em;opacity:.75;margin-left:.35em}
 .hit.on .tap-again{display:inline}
-/* NYU pennant on the wall: lifts like the other things, and flutters once from the pole. */
+/* NYU pennant: lifts on hover like the other things. */
 .g-edu{transition:translate .2s ease,filter .2s ease}
 .scene:has(.h-edu:is(:hover,:focus-visible,.on)) .g-edu{translate:0 -6px;filter:url(#wo)}
-.g-edu .flag{transform-box:view-box;transform-origin:602px 170px}
-.scene:has(.h-edu:is(:hover,:focus-visible,.on)) .g-edu .flag{animation:flutter 1.5s cubic-bezier(.37,0,.63,1) both}
+.g-edu .flag{transform-box:view-box;transform-origin:492px 40px}
 @keyframes flutter{0%{rotate:0deg}20%{rotate:-5deg}42%{rotate:3deg}64%{rotate:-1.6deg}84%{rotate:.6deg}100%{rotate:0deg}}
+
+/* City stamps clipped to a twine that ends at the NYU pennant. */
+.h-lived .tape{left:42%;width:16%;height:2.4cqw;top:-1.7cqw;background:#D9A86C;border:.18cqw solid #2B2B2B;border-radius:.3cqw;transform:none}
+.h-lived .stc{white-space:nowrap;font-size:clamp(4px,.85cqw,10px)}
